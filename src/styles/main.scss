@@ -1,0 +1,245 @@
+@use 'tokens' as *;
+@use 'themes';
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/schibsted-grotesk-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+// Arial stretched to the same width and height, so nothing moves when the font arrives.
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 104%;
+  ascent-override: 94%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+html {
+  // Without this, phones may enlarge some text and not the rest.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+picture {
+  display: block;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid $amber;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+// ---------- Layout
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 48px);
+  padding-right: clamp(20px, 5vw, 48px);
+}
+
+.section {
+  padding-top: $section-gap;
+}
+
+.stage {
+  background: var(--stage);
+  color: $on-stage;
+  border-radius: 28px;
+}
+
+// A ruled row of columns that stacks on phones. Pages set the columns.
+.row {
+  display: grid;
+  gap: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px;
+  }
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// Heading on the left, text on the right, wrapping when there's no room.
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+
+  > :first-child {
+    flex: 1 1 280px;
+  }
+
+  > :last-child {
+    flex: 2 1 480px;
+    min-width: 0;
+  }
+}
+
+// Even columns that wrap once they get narrower than --min.
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 420px), 100%), 1fr));
+}
+
+// ---------- Type
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.page-title {
+  font-size: clamp(42px, 5.6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 13em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(34px, 3.8vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.stage-title {
+  font-size: clamp(28px, 2.8vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.item-title {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.intro {
+  margin-top: 20px;
+  max-width: 36em;
+  font-size: $text-intro;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.soft {
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+// ---------- Controls
+
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.link-strong {
+  font-weight: 600;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: $amber;
+  color: $on-amber;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: $amber-hover;
+  }
+}
+
+// ---------- Visibility
+
+.phone-only {
+  @include wider {
+    display: none !important;
+  }
+}
+
+.wide-only {
+  @include phone {
+    display: none !important;
+  }
+}
+
+// Controls and the canvas do nothing without JavaScript, so leave them out then.
+html:not(.js) .needs-js {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 2;
+
+  &:focus {
+    left: 16px;
+    top: 16px;
+    padding: 12px;
+    background: var(--bg);
+  }
+}
+
+main:focus {
+  outline: none;
+}

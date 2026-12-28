@@ -1,0 +1,25 @@
+// Values that don't change with the theme. The colors that do are in _themes.scss.
+$amber: #ffb347;
+$amber-hover: #ffc46e;
+$on-amber: #141830;
+$on-stage: #ffffff;
+$on-stage-soft: #cdd3f2;
+
+$text-lead: clamp(18px, 1.6vw, 20px);
+$text-intro: clamp(18px, 1.7vw, 21px);
+$text-large: clamp(21px, 2.1vw, 27px);
+
+$section-gap: clamp(72px, 9vw, 120px);
+$stage-padding: clamp(28px, 4vw, 56px);
+
+@mixin phone {
+  @media (max-width: 700px) {
+    @content;
+  }
+}
+
+@mixin wider {
+  @media (min-width: 701px) {
+    @content;
+  }
+}

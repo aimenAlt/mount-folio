@@ -1,165 +1,90 @@
-import { readFile, writeFile, rm, copyFile } from 'node:fs/promises';
+// Runs after both Vite builds. Turns dist/index.html into one real HTML file per
+// route, so GitHub Pages can serve every address directly, plus 404.html and the
+// sitemap.
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
-const site = 'https://altaiyeb.info';
 
-const data = JSON.parse(
-  await readFile(path.join(root, 'src/Data.json'), 'utf8')
-);
-
-const { render } = await import(
+const { render, routes, notFound, SITE, NAME, EMAIL, GITHUB, LINKEDIN, RESUME, LEGACY_RESUMES } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
-const appHtml = render();
-let html = await readFile(path.join(dist, 'index.html'), 'utf8');
+// Raise the number when og.png changes: LinkedIn and others cache it by address.
+const OG_IMAGE = `${SITE}/og.png?v=9`;
+const OG_ALT = `${NAME}. I design and ship products end to end.`;
 
-if (!html.includes('<!--app-html-->')) {
-  throw new Error('dist/index.html is missing <!--app-html--> placeholder');
-}
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const meta = (key, name, content) => `<meta ${key}="${name}" content="${escape(content)}" />`;
 
-html = html.replace('<!--app-html-->', () => appHtml);
-
-const jsonLd = JSON.stringify({
+const person = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${site}/#person`,
-      name: data.brand,
-      url: `${site}/`,
-      email: `mailto:${data.contact.email}`,
-      jobTitle: 'Software Development Engineer II',
-      description: data.hero.lede,
-      homeLocation: {
-        '@type': 'Place',
-        name: data.contact.meta.find((row) => row.key === 'based')?.value
-      },
-      worksFor: {
-        '@type': 'Organization',
-        name: 'GoDaddy'
-      },
-      sameAs: data.contact.meta
-        .filter((row) => row.href && row.key !== 'site')
-        .map((row) => row.href),
-      alumniOf: data.about.education.map((ed) => ({
-        '@type': 'EducationalOrganization',
-        name: ed.school.split(' · ')[0],
-        description: ed.degree
-      })),
-      knowsAbout: data.about.toolkit.flatMap((group) => group.items),
-      subjectOf: {
-        '@type': 'DigitalDocument',
-        name: 'Résumé',
-        encodingFormat: 'application/pdf',
-        url: `${site}/${data.contact.resume}`
-      }
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${site}/#webpage`,
-      url: `${site}/`,
-      name: 'Aimen Altaiyeb | Software Engineer | React, TypeScript, Next.js, Node.js',
-      description: data.hero.lede,
-      about: { '@id': `${site}/#person` },
-      mainEntity: { '@id': `${site}/#person` }
-    }
-  ]
-});
+  '@type': 'Person',
+  name: NAME,
+  url: `${SITE}/`,
+  email: `mailto:${EMAIL}`,
+  jobTitle: 'Software Development Engineer II',
+  worksFor: { '@type': 'Organization', name: 'GoDaddy' },
+  sameAs: [LINKEDIN, GITHUB]
+};
 
-const jsonLdTag = `<script type="application/ld+json">${jsonLd}</script>`;
-if (!html.includes('</head>')) {
-  throw new Error('dist/index.html is missing </head>');
+function head({ path: route, title, description }) {
+  const tags = [`<title>${escape(title)}</title>`];
+  if (route === notFound.path) return [...tags, meta('name', 'robots', 'noindex')].join('\n  ');
+
+  const url = SITE + route;
+  tags.push(
+    meta('name', 'description', description),
+    `<link rel="canonical" href="${url}" />`,
+    meta('property', 'og:type', 'website'),
+    meta('property', 'og:site_name', NAME),
+    meta('property', 'og:url', url),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', description),
+    meta('property', 'og:image', OG_IMAGE),
+    meta('property', 'og:image:width', '1200'),
+    meta('property', 'og:image:height', '630'),
+    meta('property', 'og:image:type', 'image/png'),
+    meta('property', 'og:image:alt', OG_ALT),
+    meta('name', 'twitter:card', 'summary_large_image'),
+    meta('name', 'twitter:title', title),
+    meta('name', 'twitter:description', description),
+    meta('name', 'twitter:image', OG_IMAGE),
+    meta('name', 'twitter:image:alt', OG_ALT)
+  );
+  if (route === '/') tags.push(`<script type="application/ld+json">${JSON.stringify(person)}</script>`);
+  return tags.join('\n  ');
 }
-html = html.replace('</head>', `${jsonLdTag}\n</head>`);
 
-await writeFile(path.join(dist, 'index.html'), html);
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+for (const placeholder of ['<!--head-->', '<!--app-html-->']) {
+  if (!template.includes(placeholder)) throw new Error(`dist/index.html is missing ${placeholder}`);
+}
+
+for (const route of [...routes, notFound]) {
+  const html = template
+    .replace('<!--head-->', () => head(route))
+    .replace('<!--app-html-->', () => render(route));
+  const file = path.join(dist, route.path.endsWith('/') ? `${route.path}index.html` : route.path);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, html);
+}
 
 const lastmod = new Date().toISOString().slice(0, 10);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${site}/</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
-`;
-await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
+const urls = routes.map(({ path: route }) => `  <url><loc>${SITE}${route}</loc><lastmod>${lastmod}</lastmod></url>`);
+await writeFile(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+);
 
-const linkedin = data.contact.meta.find((row) => row.key === 'linkedin');
-const github = data.contact.meta.find((row) => row.key === 'github');
-const based = data.contact.meta.find((row) => row.key === 'based')?.value;
-const projects = data.projects
-  .map((p) => `- ${p.title} (${p.kicker}): ${p.body}`)
-  .join('\n');
-
-const llms = `# ${data.brand}
-
-> ${data.hero.lede}
-
-${data.brand} is a software engineer with 5 years of experience. At GoDaddy he works across the React frontend and the server-rendered Node.js layer of the customer-facing site, and he built the GitHub Actions release automation that ships it. Based in ${based}, working remotely.
-
-## Site
-
-- [Home](${site}/): personal site of a software engineer (React, TypeScript, Next.js, Node.js)
-- [Résumé (PDF)](${site}/${data.contact.resume}): one-page résumé
-- [Sitemap](${site}/sitemap.xml): crawl map
-
-## Focus
-
-${data.about.sub}
-
-${data.about.more.join('\n\n')}
-
-## Platform
-
-${data.platform.heading}
-
-${data.platform.body.join('\n\n')}
-
-Pipeline: ${data.platform.pipeline.map((n) => n.label).join(' → ')}
-
-${data.platform.cards.map((c) => `- ${c.title}: ${c.body}`).join('\n')}
-
-## Case study
-
-${data.machine.lead.heading} ${data.machine.lead.sub}
-
-${data.machine.heading} ${data.machine.sub}
-
-${data.machine.outcomes.map((o) => `- ${o.title}: ${o.body}`).join('\n')}
-
-## Other work
-
-${projects}
-
-## Toolkit
-
-${data.about.toolkit.map((group) => `- ${group.label}: ${group.items.join(', ')}`).join('\n')}
-
-## Contact
-
-- [${data.contact.email}](mailto:${data.contact.email})
-- [LinkedIn](${linkedin?.href})
-- [GitHub](${github?.href})
-`;
-await writeFile(path.join(dist, 'llms.txt'), llms);
+// Older résumé filenames were shared in the past, so the current file answers to them too.
+const resume = path.join(dist, RESUME);
+if (existsSync(resume)) {
+  for (const name of LEGACY_RESUMES) await copyFile(resume, path.join(dist, name));
+}
 
 await rm(ssrDir, { recursive: true, force: true });
-
-// Older résumé filenames were linked from the site at some point; serve the
-// current file under each of them so those links keep working.
-const legacyResumeNames = [
-  'Aimen-Altaiyeb-Resume.pdf',
-  'Aimen_Altaiyeb_Resume_FullStack.pdf',
-  'Aimen_Altaiyeb_Resume_WebPlatform.pdf'
-];
-for (const name of legacyResumeNames) {
-  await copyFile(path.join(dist, data.contact.resume), path.join(dist, name));
-}

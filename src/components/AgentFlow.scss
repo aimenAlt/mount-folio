@@ -1,0 +1,50 @@
+.flow {
+  margin: 0;
+
+  &__canvas {
+    display: block;
+    width: 100%;
+    height: 190px;
+  }
+
+  &__caption {
+    position: relative;
+    height: 48px;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--soft);
+
+    span {
+      position: absolute;
+      top: 4px;
+    }
+  }
+
+  &__work {
+    left: 0;
+    max-width: 42%;
+  }
+
+  &__checks {
+    left: 60%;
+    transform: translateX(-50%);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  &__shipped {
+    right: 0;
+  }
+
+  &__toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+}

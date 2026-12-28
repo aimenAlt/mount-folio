@@ -1,0 +1,111 @@
+@use '../styles/tokens' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+
+  &__name {
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 32px);
+    font-size: 16px;
+  }
+
+  &__link {
+    // The words are narrower than a 44 px target. The negative margin keeps the
+    // gaps between them where the design has them.
+    justify-content: center;
+    min-width: 44px;
+    margin: 0 -3px;
+
+    &[aria-current] {
+      font-weight: 700;
+    }
+  }
+
+  &__theme {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  &__email {
+    font-weight: 700;
+  }
+
+  &__cta {
+    min-height: 44px;
+    padding: 0 20px;
+  }
+
+  @media (max-width: 359px) {
+    gap: 8px;
+
+    &__nav {
+      gap: 8px;
+    }
+  }
+}
+
+.footer {
+  padding-top: $section-gap;
+  padding-bottom: 48px;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+
+  &__ask {
+    flex: 1 1 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    min-width: 0;
+
+    h2 {
+      max-width: 14em; // two lines, as in the design
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 16px;
+  }
+
+  // The address makes this button wide, so give it less padding on small phones.
+  @media (max-width: 359px) {
+    .cta {
+      padding: 0 12px;
+      font-size: 16px;
+    }
+  }
+}

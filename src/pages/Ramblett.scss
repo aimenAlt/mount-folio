@@ -1,0 +1,276 @@
+@use '../styles/tokens' as *;
+
+.case-head {
+  padding-top: clamp(24px, 4vw, 48px);
+
+  &__visit {
+    margin-top: 12px;
+  }
+}
+
+.in-use {
+  padding-top: 40px;
+
+  &__stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 32px clamp(32px, 6vw, 88px);
+    padding: $stage-padding;
+  }
+
+  &__clip {
+    width: 290px;
+    max-width: 82%;
+    border-radius: 32px;
+  }
+
+  &__text {
+    flex: 1 1 320px;
+    max-width: 460px;
+    min-width: 0;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 24px 0 0;
+    padding: 0 0 0 1.2em;
+
+    span {
+      color: $on-stage-soft;
+    }
+  }
+
+  .clip-button {
+    margin-top: 28px;
+  }
+
+  // No clip: the heading takes its place beside the steps.
+  &__stage--text &__text {
+    flex-basis: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 6vw, 88px);
+
+    ol {
+      margin-top: 0;
+    }
+
+    @include phone {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.phone {
+  margin: 0;
+
+  figcaption {
+    padding-top: 12px;
+    font-size: 16px;
+    color: var(--soft);
+  }
+}
+
+.phones {
+  --phones-gap: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr));
+  gap: var(--phones-gap);
+  padding-top: 32px;
+
+  @include phone {
+    --phones-gap: 16px;
+  }
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.design {
+  &__statement {
+    margin-top: 12px;
+    max-width: 31em;
+    font-size: $text-large;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  &__wide {
+    margin-top: 36px;
+  }
+
+  &__subtitle {
+    margin-bottom: 8px;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  > .design__subtitle {
+    margin-top: clamp(56px, 7vw, 88px);
+  }
+
+  &__subtext {
+    max-width: 36em;
+  }
+
+  &__revisions {
+    gap: 48px clamp(40px, 6vw, 80px);
+    margin-top: 32px;
+
+    p {
+      margin-top: 14px;
+      font-weight: 500;
+    }
+  }
+
+  &__measured {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px clamp(40px, 6vw, 80px);
+    padding-top: clamp(56px, 7vw, 88px);
+
+    > :first-child {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    > .pair {
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+
+    .soft {
+      max-width: 30em;
+    }
+  }
+}
+
+.decisions {
+  margin-top: 28px;
+
+  .row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+    gap: 40px;
+    padding: 22px 0;
+
+    @include phone {
+      gap: 4px;
+    }
+  }
+
+  h3 + p {
+    margin-top: 4px;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  &__label {
+    display: block;
+    font-size: 16px;
+    color: var(--soft);
+
+    @include phone {
+      display: inline;
+      margin-right: 8px;
+
+      &::after {
+        content: ':';
+      }
+    }
+  }
+}
+
+.privacy {
+  &__intro {
+    margin: 12px 0 32px;
+    max-width: 36em;
+  }
+
+  &__example {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 28px 0;
+
+    @include phone {
+      gap: 12px;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--soft);
+    }
+
+    p {
+      font-size: $text-large;
+      line-height: 1.4;
+    }
+
+    mark {
+      padding: 0 6px;
+      border-radius: 6px;
+      background: $amber;
+      color: $on-amber;
+      white-space: nowrap;
+    }
+  }
+
+  &__note {
+    margin-top: 14px;
+    font-size: 16px;
+    color: var(--soft);
+  }
+}
+
+.built {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: $stage-padding;
+
+  > div {
+    flex: 1 1 420px;
+    min-width: 0;
+
+    @include phone {
+      flex-basis: 100%;
+    }
+  }
+
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    margin-top: 8px;
+    color: $on-stage-soft;
+  }
+
+  a {
+    color: $on-stage;
+  }
+}
+
+.standing {
+  row-gap: 16px;
+
+  p {
+    font-size: clamp(20px, 1.9vw, 24px);
+    line-height: 1.45;
+  }
+}

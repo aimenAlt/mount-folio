@@ -1,20 +1,13 @@
-import data from './Data.json';
-import Ambient from './components/Ambient/Ambient';
-import ScrollRail from './components/ScrollRail/ScrollRail';
-import Header from './components/Header/Header';
-import Home from './pages/Home';
-import Footer from './components/Footer/Footer';
+import React from 'react';
+import Layout from './components/Layout.jsx';
 
-export default function App() {
+export default function App({ route }) {
+  const { path, Page } = route;
   return (
-    <>
-      <Ambient />
-      <ScrollRail />
-      <Header brand={data.brand} nav={data.nav} />
-      <main>
-        <Home {...data} />
-      </main>
-      <Footer data={data.footer} />
-    </>
+    <React.StrictMode>
+      <Layout path={path}>
+        <Page />
+      </Layout>
+    </React.StrictMode>
   );
 }

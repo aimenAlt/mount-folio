@@ -1,0 +1,192 @@
+@use '../styles/tokens' as *;
+
+.steps {
+  margin: 0;
+  padding-top: 40px;
+
+  &__title {
+    margin: 0 0 4px;
+    font-size: $text-large;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  &__text {
+    margin: 0 0 28px;
+    color: var(--soft);
+  }
+
+  &__chart {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto 64px 64px;
+    grid-template-columns: 104px;
+    grid-auto-columns: minmax(0, 1fr);
+
+    @include phone {
+      grid-auto-flow: row;
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr) 76px 92px;
+      grid-auto-rows: minmax(56px, auto);
+    }
+  }
+
+  &__name {
+    align-self: end;
+    padding: 0 6px 10px;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
+
+    @include phone {
+      align-self: center;
+      padding: 0 8px 0 0;
+      text-align: left;
+    }
+  }
+
+  &__lane {
+    align-self: center;
+    font-weight: 600;
+
+    @include phone {
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+
+  // One step in one lane: a track, the filled part of it, and the marker on top.
+  &__stop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(50% - 1.5px);
+      height: 3px;
+      background: var(--line);
+
+      @include phone {
+        left: calc(50% - 1.5px);
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        height: auto;
+      }
+    }
+
+    &::after {
+      background: var(--mac);
+      transform: scaleX(0);
+      transform-origin: left;
+
+      @include phone {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+    }
+
+    &.is-done::after,
+    &.is-now::after {
+      transform: none;
+      transition: transform 0.32s linear;
+    }
+  }
+
+  &__person,
+  &__system {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.25s;
+  }
+
+  &__person {
+    width: 38px;
+    height: 38px;
+    background: $amber;
+  }
+
+  &__system {
+    width: 18px;
+    height: 18px;
+    background: var(--mac);
+  }
+
+  .is-waiting &__person {
+    background: color-mix(in srgb, #{$amber} 45%, var(--bg));
+  }
+
+  .is-waiting &__system {
+    background: color-mix(in srgb, var(--mac) 40%, var(--bg));
+  }
+
+  .is-now &__person,
+  .is-now &__system {
+    transform: scale(1.2);
+  }
+
+  .is-now &__person {
+    animation: steps-ring 1.1s ease-out;
+  }
+
+  &__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 24px;
+    font-size: 16px;
+    color: var(--soft);
+  }
+
+  &__key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__toggle {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__person,
+    &__system,
+    &__stop::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes steps-ring {
+  from {
+    box-shadow: 0 0 0 0 $amber;
+  }
+
+  to {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}

@@ -1,5 +1,7 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { RESUME } from './src/lib/site.js';
 
 function ssrCssNoop() {
   return {
@@ -15,15 +17,9 @@ function ssrCssNoop() {
 
 export default defineConfig({
   plugins: [react(), ssrCssNoop()],
-  base: './', // relative asset paths — works on Pages, Vercel and file://
-  build: {
-    outDir: 'dist',
-    rollupOptions: {
-      output: {
-        entryFileNames: '[name].js',
-        chunkFileNames: '[name].js',
-        assetFileNames: '[name].[ext]'
-      }
-    }
+  base: '/', // absolute asset paths, so nested routes such as /ramblett/build/ find them
+  define: {
+    // The résumé link only appears when the file is really in public/.
+    __HAS_RESUME__: JSON.stringify(existsSync(new URL(`./public/${RESUME}`, import.meta.url)))
   }
 });

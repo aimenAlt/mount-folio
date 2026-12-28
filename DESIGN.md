@@ -1,0 +1,94 @@
+# Design
+
+The approved look of altaiyeb.info. Check changes against this file so the pages stay consistent.
+
+## Colors
+
+Theme colors are CSS variables in `src/styles/_themes.scss`. Colors that never change are in `src/styles/_tokens.scss`.
+
+| Variable | Use | Light | Dark |
+| --- | --- | --- | --- |
+| `--bg` | Page | `#F6F7FA` | `#10132A` |
+| `--ink` | Text, links | `#141830` | `#F2F3FA` |
+| `--soft` | Supporting text | `#50556E` | `#B3B8D3` |
+| `--line` | Rules, borders | `#D5D9E4` | `#343A60` |
+| `--stage` | Navy panels | `#1D2556` | `#262F6B` |
+| `--mac` | "The system does this" | `#4A58A0` | `#96A6EE` |
+| `--flow-*` | Agents animation | see `_themes.scss` | see `_themes.scss` |
+
+| Fixed | Use | Value |
+| --- | --- | --- |
+| `$amber` | Main button, people, highlights, focus ring | `#FFB347` (hover `#FFC46E`) |
+| `$on-amber` | Text on amber | `#141830` |
+| `$on-stage` | Text on a navy panel | `#FFFFFF` |
+| `$on-stage-soft` | Supporting text on a navy panel | `#CDD3F2` |
+
+- Text must meet WCAG AA in both themes.
+- Never use amber for text on the page background.
+- If `--bg` changes, also change it in `index.html` and `src/lib/theme.js`, which color the browser bar.
+
+## Type
+
+Schibsted Grotesk, served from `public/fonts` (SIL Open Font License, `OFL.txt`). Weights 400, 500, 600 and 700. Body is 18 px with a line height of 1.5. Nothing is smaller than 16 px.
+
+| Class or token | Use | Size |
+| --- | --- | --- |
+| `.hero__title` | Home h1 | 42 to 66 px |
+| `.page-title` | Other h1s | 42 to 72 px |
+| `.section-title` | Section h2 | 34 to 48 px |
+| `.work-title` | h2 on Work | 30 to 40 px |
+| `.stage-title` | h2 on a navy panel | 28 to 36 px |
+| `.item-title` | h3 in a row | 22 px |
+| `$text-large` | Statements | 21 to 27 px |
+| `$text-intro`, `$text-lead` | Text under a title | 18 to 21 px |
+
+Large titles are bold with tight spacing, from -0.02em to -0.03em.
+
+## Spacing and shape
+
+- Content is at most 1160 px wide, with 20 to 48 px at the sides (`.wrap`).
+- 72 to 120 px between sections (`$section-gap`).
+- The phone layout starts at 700 px and below. Pages must work at 320 px with no sideways scrolling.
+- Corners: 28 px panels, 24 px cards, 26 px phone pictures, 20 px wide pictures, 12 px buttons.
+- No shadows, gradients or background effects.
+
+## Components
+
+- **Main button** (`.cta`): amber, 48 px tall, for email only.
+- **Links** (`.tap`): underlined, at least 44 px tall. `.link-strong` marks the next step in a section.
+- **Row** (`.row`): columns between thin rules, stacked on phones.
+- **Navy panel** (`.stage`): for Ramblett.
+- **Theme switch**: names the theme it switches to. The system decides until a visitor chooses.
+- **Shot, Clip**: pictures and the phone recording. See below.
+- **AgentFlow, ReleaseSteps**: the two animations.
+
+## Motion
+
+- Anything that moves uses `useAutoplay`: it starts by itself, loops, stops offscreen or in a hidden tab, and has a Pause button.
+- With reduced motion on, everything starts still and shows its full state. Visitors can still press Play.
+- Pausing "By hand / Automated" shows the whole chart, as in the design.
+
+## Pictures
+
+`src/lib/shots.js` lists every picture. If a shot isn't listed, its slot disappears and the layout closes up. Never add a placeholder, a stock picture or a made-up screen.
+
+To add one:
+
+1. Put `<file>.avif`, `<file>.webp` and `<file>.jpg` in `public/shots/`. About 1000 px wide is enough for phones and 2200 px for wide shots. The clip also needs `<file>.mp4`: H.264, no sound.
+2. Add it to `shots` with its width, height, alt text and `light` and `dark` files, or `any` if there is only one.
+
+| Name | Design slot | Where |
+| --- | --- | --- |
+| `clip` | R1 | Home hero, top of Ramblett |
+| `sortedDay` | R2 | Home, Work |
+| `calendarWeek` | R3 | Ramblett, Work |
+| `capture`, `sortedItems`, `todos`, `reminder` | R4 to R7 | Ramblett (light, dark, light, dark in both themes), Work (follows the theme) |
+| `glassBefore`, `glassAfter` | D1 | Ramblett, only as a pair |
+| `barBefore`, `barAfter` | D2 | Ramblett, only as a pair |
+| `tabRamblett`, `tabAppleMusic` | D3 | Ramblett, only as a pair |
+| `domainPage` | G1 | Work |
+| `rightToLeft` | G2 | Work, Home |
+
+## Words
+
+Every claim comes from the approved design. Don't add numbers or claims, and never publish text in square brackets. `[PHONE_1]` and `[EMAIL_1]` in the privacy example are real content.
