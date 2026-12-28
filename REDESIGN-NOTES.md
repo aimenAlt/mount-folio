@@ -5,19 +5,18 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 ## To do before launch
 
 1. **Résumé.** v8.3 wasn't available where this was built, so the résumé link and all résumé files are gone from this branch. If this goes live as is, `/Aimen_Altaiyeb_Resume.pdf` and the three older addresses will show the 404 page. Save v8.3 as `public/Aimen_Altaiyeb_Resume.pdf` and all of them come back at the next build.
-2. **Pictures.** There was no `portfolio-shots` branch on GitHub, so no page has pictures yet. The slots are ready: see "Pictures" in `DESIGN.md`.
-3. **"See every screen"** on the home page leads to Work, which shows no screens until the pictures are in. The words are unchanged.
+2. **Pictures.** The `portfolio-shots` branch only had R2 and R3 (the web shots) at commit `d7bf86f`, and both are in. The other slots are ready: see "Pictures" in `DESIGN.md`.
+3. **"See every screen"** on the home page leads to Work, which shows only those two screens so far. The words are unchanged.
 
 ## Left out: pictures
 
 | Slot | What was removed |
 | --- | --- |
 | R1 | The phone clip, its Pause button and "Ramblett, recorded on an iPhone." The panels stay, with larger text on Home and two columns on Ramblett. |
-| R2, R3 | The wide web shots and their captions |
 | R4 to R7 | The phone shots and their captions |
 | D1, D2 | Both comparisons and their text, plus the heading "Nothing visual changed without a before and after I approved" and the line under it |
 | D3 | The comparison, "Measured against Apple's own apps" and its text |
-| G1, G2 | The pictures only. Both projects are text. godaddy.com couldn't be reached from the build session. |
+| G1, G2 | The pictures only. Both projects are text. godaddy.com is blocked in the build session. |
 | V1 | The picture only. The project is text. |
 
 ## Left out: missing information
