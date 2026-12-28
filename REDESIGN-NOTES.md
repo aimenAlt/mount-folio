@@ -4,9 +4,8 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 
 ## To do before launch
 
-1. **Résumé.** v8.3 wasn't available where this was built, so the résumé link and all résumé files are gone from this branch. If this goes live as is, `/Aimen_Altaiyeb_Resume.pdf` and the three older addresses will show the 404 page. Save v8.3 as `public/Aimen_Altaiyeb_Resume.pdf` and all of them come back at the next build.
-2. **Pictures.** The `portfolio-shots` branch only had R2 and R3 (the web shots) at commit `d7bf86f`, and both are in. The other slots are ready: see "Pictures" in `DESIGN.md`.
-3. **"See every screen"** on the home page leads to Work, which shows only those two screens so far. The words are unchanged.
+1. **Pictures.** The `portfolio-shots` branch only had R2 and R3 (the web shots) at commit `d7bf86f`, and both are in. The other slots are ready: see "Pictures" in `DESIGN.md`.
+2. **"See every screen"** on the home page leads to Work, which shows only those two screens so far. The words are unchanged.
 
 ## Left out: pictures
 
