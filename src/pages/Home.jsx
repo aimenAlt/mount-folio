@@ -50,8 +50,8 @@ function Ramblett() {
         <div className="ramblett__intro">
           <h2 id="ramblett" className="section-title">Ramblett</h2>
           <p className="lead">
-            Type or say anything into one box. It is saved at once, then AI turns it into notes, to-dos and calendar
-            events with dates and reminders.
+            Type or say anything into one box. It is saved at once, then AI turns it into notes,{' '}
+            <span className="nowrap">to-dos</span> and calendar events with dates and reminders.
           </p>
         </div>
         <a className="tap link-strong" href="/ramblett/">Read the case study</a>

@@ -33,6 +33,11 @@
     }
   }
 
+  &__email {
+    margin-right: 0;
+    justify-content: flex-end;
+  }
+
   &__theme {
     padding: 0;
     border: 0;
@@ -91,6 +96,7 @@
 
     h2 {
       max-width: 14em; // two lines, as in the design
+      text-wrap: balance;
     }
   }
 

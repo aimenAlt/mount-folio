@@ -75,7 +75,7 @@ export default function Build() {
       </section>
 
       <section className="wrap section" aria-labelledby="system">
-        <h2 id="system" className="section-title">The system I built to run AI agents</h2>
+        <h2 id="system" className="section-title system__title">The system I built to run AI agents</h2>
         <p className="soft system__intro">Seven parts let agents work in parallel without lowering the bar.</p>
         <AgentFlow />
         <ul className="rows system__parts">

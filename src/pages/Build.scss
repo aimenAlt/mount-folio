@@ -61,6 +61,10 @@
 }
 
 .system {
+  &__title {
+    text-wrap: balance;
+  }
+
   &__intro {
     margin: 12px 0 32px;
     max-width: 36em;

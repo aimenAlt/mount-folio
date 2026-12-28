@@ -57,7 +57,7 @@
     gap: 28px 36px;
     box-sizing: border-box;
     min-width: 0;
-    padding: clamp(28px, 3vw, 44px);
+    padding: clamp(28px, 3vw, 38.4px);
   }
 
   &__caption {
@@ -65,7 +65,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    min-width: 0;
+    min-width: min-content; // wraps under the clip before the headline is squeezed
 
     h2 {
       font-size: 25px;
@@ -90,7 +90,7 @@
 
   // No clip: the headline is all the panel holds, so it carries the panel.
   &__stage--text h2 {
-    font-size: clamp(30px, 3.8vw, 48px);
+    font-size: clamp(28px, 3.8vw, 48px);
     line-height: 1.08;
     letter-spacing: -0.025em;
   }
@@ -222,6 +222,7 @@
 
   &__list {
     gap: 28px 48px;
+    align-items: start;
 
     li {
       display: flex;
