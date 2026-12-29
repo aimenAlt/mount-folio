@@ -11,9 +11,9 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 
 | Slot | State |
 | --- | --- |
-| R1 | In. A 14-second loop of the real app in Apple's iPhone simulator, made-up content. It opens on the saved card, so the still picture tells the story too. The caption says "Ramblett on iPhone.", because it was not filmed on a phone in someone's hand. |
-| R2, R3 | In (web) |
-| R4, R5 | In, light and dark, iPhone simulator |
+| R1 | In, light and dark: loops of the real app in Apple's iPhone simulator, made-up content, opening on the saved card. The dark one starts with the sentence already typed; a take with the typing follows. The caption says "Ramblett on iPhone.", because it was not filmed on a phone in someone's hand. |
+| R2, R3 | In (web), both on the photo background. Aimen, December 29: show the drawn background too. The calendar week gets it. |
+| R4, R5 | In, light and dark, iPhone simulator, both on the drawn background. Sorted items gets the photo background. |
 | R6, R7 | Missing: Android emulator |
 | D1, D2 | Missing: our old pictures of the rejected versions show private content. They need to be made again. |
 | D3 | Left out. It needs a picture of Apple Music, with other people's album covers in it. |

@@ -48,10 +48,10 @@ function PhoneFigure({ name, theme, caption }) {
 const Pair = ({ children }) => <div className="pair">{children}</div>;
 
 const PHONES = [
-  { name: 'capture', theme: 'light', caption: 'Capture, iPhone' },
-  { name: 'sortedItems', theme: 'dark', caption: 'Sorted items, iPhone' },
-  { name: 'todos', theme: 'light', caption: 'To-dos, Android' },
-  { name: 'reminder', theme: 'dark', caption: 'A reminder, Android' }
+  { name: 'capture', caption: 'Capture, iPhone' },
+  { name: 'sortedItems', caption: 'Sorted items, iPhone' },
+  { name: 'todos', caption: 'To-dos, Android' },
+  { name: 'reminder', caption: 'A reminder, Android' }
 ].filter(({ name }) => has(name));
 
 const REVISIONS = [

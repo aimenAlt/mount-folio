@@ -21,14 +21,35 @@ function apply(theme) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function toggleTheme() {
+/** Loads the pictures of the theme about to appear and waits for the ones on screen, so none blinks. */
+function preparePictures(theme) {
+  const images = [...document.querySelectorAll(`.only-${theme} img`)];
+  images.forEach((image) => { image.loading = 'eager'; });
+  const onScreen = images.filter((image) => {
+    const box = image.closest('.shot').getBoundingClientRect();
+    return box.bottom > 0 && box.top < window.innerHeight;
+  });
+  const longEnough = new Promise((resolve) => { setTimeout(resolve, 500); });
+  return Promise.race([Promise.all(onScreen.map((image) => image.decode().catch(() => {}))), longEnough]);
+}
+
+let switching = false;
+
+/** Words, colors, pictures and the film change together: the browser fades from one theme to the other. */
+export async function toggleTheme() {
+  if (switching) return;
+  switching = true;
   const theme = currentTheme() === 'dark' ? 'light' : 'dark';
   try {
     localStorage.setItem(KEY, theme);
   } catch {
     // Storage is blocked: the choice lasts for this page view.
   }
-  apply(theme);
+  await preparePictures(theme);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !still) document.startViewTransition(() => apply(theme));
+  else apply(theme);
+  switching = false;
 }
 
 /** Picks up a choice made in another tab, or on a page visited before coming back to this one. */

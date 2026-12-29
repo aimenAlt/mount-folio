@@ -33,8 +33,9 @@ export const shots = {
   clip: {
     width: 886,
     height: 1920,
-    alt: 'Ramblett on iPhone. One typed sentence was saved as four items: a dentist event, a to-do, a grocery list and a note.',
-    any: 'clip'
+    alt: 'Ramblett on iPhone. One typed sentence was saved as a dentist event, a to-do, a grocery item and a note.',
+    light: 'clip-light',
+    dark: 'clip-dark'
   },
   capture: {
     width: 1000,
