@@ -13,6 +13,7 @@ Theme colors are CSS variables in `src/styles/_themes.scss`. Colors that never c
 | `--soft` | Supporting text | `#50556E` | `#B3B8D3` |
 | `--line` | Rules, borders | `#D5D9E4` | `#343A60` |
 | `--stage` | Navy panels | `#1D2556` | `#262F6B` |
+| `--mimi` | Mimi Money's green panel | `#0F3B32` | `#174137` |
 | `--mac` | "The system does this" | `#4A58A0` | `#96A6EE` |
 | `--flow-*` | Agents animation | see `_themes.scss` | see `_themes.scss` |
 
@@ -22,6 +23,7 @@ Theme colors are CSS variables in `src/styles/_themes.scss`. Colors that never c
 | `$on-amber` | Text on amber | `#141830` |
 | `$on-stage` | Text on a navy panel | `#FFFFFF` |
 | `$on-stage-soft` | Supporting text on a navy panel | `#CDD3F2` |
+| `$on-mimi-soft` | Supporting text on the green panel | `#CBE2DA` |
 
 - Text must meet WCAG AA in both themes.
 - Never use amber for text on the page background.
@@ -58,8 +60,9 @@ Large titles are bold with tight spacing, from -0.02em to -0.03em.
 - **Links** (`.tap`): underlined, at least 44 px tall. `.link-strong` marks the next step in a section.
 - **Row** (`.row`): columns between thin rules, stacked on phones.
 - **Navy panel** (`.stage`): for Ramblett.
+- **Green panel** (`.mimi`): for Mimi Money, in the app's own color. It comes after GoDaddy and stays smaller than Ramblett, which is the star.
 - **Theme switch**: a moon in light, a sun in dark: the theme it switches to. Screen readers hear it in words. The system decides until a visitor chooses. Every picture of Ramblett and the film exist in both themes and change with it: the new pictures are loaded first, then the browser fades the page over (no fade with reduced motion).
-- **Shot, Clip**: pictures and the phone recording. See below.
+- **Shot, Clip**: pictures and the phone recordings. See below.
 - **AgentFlow, ReleaseSteps**: the two animations.
 
 ## Motion
@@ -86,6 +89,7 @@ To add one:
 | `glassBefore`, `glassAfter` | D1 | Ramblett, only as a pair |
 | `barBefore`, `barAfter` | D2 | Ramblett, only as a pair |
 | `tabRamblett`, `tabAppleMusic` | D3 | Ramblett, only as a pair |
+| `mimiClip`, `mimiSpending` | none, added December 29 | Home, only together |
 | `domainPage` | G1 | Work |
 | `rightToLeft` | G2 | Home |
 

@@ -81,6 +81,33 @@ function Ramblett() {
   );
 }
 
+function MimiMoney() {
+  const clip = useClip();
+  if (!has('mimiClip', 'mimiSpending')) return null;
+  return (
+    <section className="wrap section" aria-labelledby="mimi">
+      <div className="mimi">
+        <div className="mimi__text">
+          <h2 id="mimi" className="stage-title">Mimi Money</h2>
+          <p className="mimi__lead">
+            Can we buy this? One number answers it: what is safe to spend until payday, after the bills that come first.
+          </p>
+          <p>
+            A private app for my household, on iPhone, Android and the web. I designed it and directed the AI agents
+            that built it. The AI sorts purchases and asks when it isn't sure. Tested code does every sum.
+          </p>
+          <ClipButton clip={clip} />
+          <p className="mimi__note">The names and amounts shown are made up.</p>
+        </div>
+        <div className="mimi__phones">
+          <Clip clip={clip} name="mimiClip" className="mimi__clip" />
+          <Shot name="mimiSpending" className="mimi__still" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HowIUseAi() {
   return (
     <section className="wrap section" aria-labelledby="ai">
@@ -195,6 +222,7 @@ export default function Home() {
       <Ramblett />
       <HowIUseAi />
       <GoDaddy />
+      <MimiMoney />
       <OtherWork />
     </>
   );

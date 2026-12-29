@@ -5,12 +5,12 @@
  * Files live in public/shots/ as <file>.avif, <file>.webp and <file>.jpg:
  *
  * `half: true` means there is also an <file>-half.avif and .webp at half the size,
- * for phones. Use `any` in place of light and dark when there is one version. The clip's
+ * for phones. Use `any` in place of light and dark when there is one version. A clip's
  * files are its posters, each with an <file>.mp4 beside it.
  *
  * Names: clip, sortedDay, calendarWeek, capture, sortedItems, todos, reminder,
  * glassBefore, glassAfter, barBefore, barAfter, tabRamblett, tabAppleMusic,
- * domainPage, rightToLeft.
+ * mimiClip, mimiSpending, domainPage, rightToLeft.
  * DESIGN.md says which slot of the design each one fills.
  */
 export const shots = {
@@ -50,6 +50,20 @@ export const shots = {
     alt: 'A Ramblett card on iPhone showing what one capture became: an event, a to-do and a note.',
     light: 'sorted-items-light',
     dark: 'sorted-items-dark'
+  },
+  mimiClip: {
+    width: 886,
+    height: 1926,
+    alt: 'Mimi Money on iPhone. One large number shows what is safe to spend until payday and what that is per day. Under it, a purchase is waiting for an answer.',
+    light: 'mimi-walkthrough-light',
+    dark: 'mimi-walkthrough-dark'
+  },
+  mimiSpending: {
+    width: 1000,
+    height: 2174,
+    alt: 'The spending screen of Mimi Money on iPhone. A ring shows the month by category, with the change since last month beside each one.',
+    light: 'mimi-spending-light',
+    dark: 'mimi-spending-dark'
   },
   domainPage: {
     width: 2240,

@@ -5,14 +5,14 @@ import { currentTheme, onThemeChange } from '../lib/theme.js';
 import Shot from './Shot.jsx';
 import './Clip.scss';
 
-/** State for the phone clip. The page places the clip and its button separately. */
+/** State for a phone clip. The page places the clip and its button separately. */
 export function useClip() {
   const frame = useRef(null);
   return { frame, ...useAutoplay(frame, 0.1) };
 }
 
 /** The poster is the base layer. The video only loads once it is allowed to play. */
-export function Clip({ clip, className = '' }) {
+export function Clip({ clip, name = 'clip', className = '' }) {
   const { frame, on, running } = clip;
   const video = useRef(null);
   const [theme, setTheme] = useState(null);
@@ -32,12 +32,12 @@ export function Clip({ clip, className = '' }) {
     else video.current.pause();
   }, [running, theme]);
 
-  const shot = shots.clip;
+  const shot = shots[name];
   const file = shot.any || shot[theme];
 
   return (
     <div ref={frame} className={`clip ${className}`} data-playing={on}>
-      <Shot name="clip" />
+      <Shot name={name} />
       {started.current && file && (
         <video key={file} ref={video} src={`/shots/${file}.mp4`} width={shot.width} height={shot.height} muted loop playsInline aria-hidden="true" tabIndex={-1} />
       )}
