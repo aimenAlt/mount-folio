@@ -167,7 +167,7 @@ function OtherWork() {
     <section className="wrap section" aria-labelledby="other">
       <div className="other__head">
         <h2 id="other" className="section-title">Other work</h2>
-        <a className="tap link-strong" href="/work/">See every screen</a>
+        <a className="tap link-strong" href="/work/">See the Work page</a>
       </div>
       <ul className="rows columns other__list">
         <li>

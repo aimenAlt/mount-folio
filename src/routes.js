@@ -28,7 +28,7 @@ export const routes = [
     path: '/work/',
     Page: Work,
     title: 'Work | Aimen Altaiyeb',
-    description: 'Ramblett, my own app. The GoDaddy domain product page and right-to-left layout. An internal store app for Verizon, through Revature.'
+    description: 'The GoDaddy domain product page and right-to-left layout, and an internal store app for Verizon, through Revature.'
   }
 ];
 

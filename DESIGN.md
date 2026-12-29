@@ -58,7 +58,7 @@ Large titles are bold with tight spacing, from -0.02em to -0.03em.
 - **Links** (`.tap`): underlined, at least 44 px tall. `.link-strong` marks the next step in a section.
 - **Row** (`.row`): columns between thin rules, stacked on phones.
 - **Navy panel** (`.stage`): for Ramblett.
-- **Theme switch**: names the theme it switches to. The system decides until a visitor chooses. Every picture of Ramblett and the film exist in both themes and change with it: the new pictures are loaded first, then the browser fades the page over (no fade with reduced motion).
+- **Theme switch**: a moon in light, a sun in dark: the theme it switches to. Screen readers hear it in words. The system decides until a visitor chooses. Every picture of Ramblett and the film exist in both themes and change with it: the new pictures are loaded first, then the browser fades the page over (no fade with reduced motion).
 - **Shot, Clip**: pictures and the phone recording. See below.
 - **AgentFlow, ReleaseSteps**: the two animations.
 
@@ -80,14 +80,14 @@ To add one:
 | Name | Design slot | Where |
 | --- | --- | --- |
 | `clip` | R1 | Home hero, top of Ramblett |
-| `sortedDay` | R2 | Home, Work |
-| `calendarWeek` | R3 | Ramblett, Work |
-| `capture`, `sortedItems`, `todos`, `reminder` | R4 to R7 | Ramblett, Work |
+| `sortedDay` | R2 | Home |
+| `calendarWeek` | R3 | Ramblett |
+| `capture`, `sortedItems`, `todos`, `reminder` | R4 to R7 | Ramblett |
 | `glassBefore`, `glassAfter` | D1 | Ramblett, only as a pair |
 | `barBefore`, `barAfter` | D2 | Ramblett, only as a pair |
 | `tabRamblett`, `tabAppleMusic` | D3 | Ramblett, only as a pair |
 | `domainPage` | G1 | Work |
-| `rightToLeft` | G2 | Work, Home |
+| `rightToLeft` | G2 | Home |
 
 ## Words
 

@@ -39,19 +39,34 @@
   }
 
   &__theme {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -8px;
     padding: 0;
     border: 0;
+    border-radius: 50%;
     background: none;
     color: var(--ink);
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
     cursor: pointer;
 
     &:hover {
-      text-decoration-thickness: 3px;
+      background: var(--line);
     }
+
+    span {
+      line-height: 0;
+    }
+  }
+
+  &__icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   &__email {

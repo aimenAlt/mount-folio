@@ -2,13 +2,6 @@
 
 .work-head {
   padding-top: clamp(24px, 4vw, 48px);
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 28px;
-    margin-top: 16px;
-  }
 }
 
 .work-title {
@@ -18,87 +11,22 @@
   letter-spacing: -0.025em;
 }
 
+.work-first {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
 .work-section {
   padding-top: clamp(72px, 9vw, 112px);
 }
 
-.work-ramblett {
-  padding-top: 56px;
-
-  &__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 32px;
-
-    > div {
-      flex: 1 1 480px;
-      min-width: 0;
-    }
-  }
-
-  figure {
-    margin: 0;
-  }
-
-  figcaption {
-    padding-top: 12px;
-
-    strong {
-      font-weight: 600;
-    }
-
-    span {
-      color: var(--soft);
-    }
-  }
-}
-
-.work-wide {
-  padding-top: 48px;
-
-  .work-ramblett__head + & {
-    padding-top: 24px;
-  }
-}
-
-.work-phones {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr));
-  gap: 40px 32px;
-  padding-top: 40px;
-
-  // With fewer than four, none grows past its size in a full row.
-  figure {
-    max-width: 264px;
-  }
-
-  @include phone {
-    gap: 24px 16px;
-  }
-
-  figcaption {
-    line-height: 1.35;
-
-    span {
-      font-size: 16px;
-    }
-  }
+.work-picture {
+  margin-top: 24px;
+  border: 1px solid var(--line);
 }
 
 .work-items {
-  gap: 24px 32px;
+  gap: 24px 48px;
   margin-top: 24px;
-
-  .shot {
-    margin-bottom: 12px;
-  }
-
-  .shot img {
-    object-fit: cover;
-    object-position: top;
-  }
 
   h3 {
     font-size: 18px;

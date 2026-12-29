@@ -5,7 +5,7 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 ## To do before launch
 
 1. **Two Android pictures** (R6 to-dos, R7 a reminder), from the emulator on the Mac. Until then the phone rows show two pictures at their normal size.
-2. **"See every screen"** on the home page leads to Work, which shows the web, the iPhone and the GoDaddy page.
+2. **Dark pictures over a morning or midday scene.** Aimen, December 29: "dark mode but doesn't need to be in the night background". All five dark ones are night now.
 
 ## Pictures
 
@@ -17,7 +17,7 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 | R6, R7 | Missing: Android emulator |
 | D1, D2 | Missing: our old pictures of the rejected versions show private content. They need to be made again. |
 | D3 | Left out. It needs a picture of Apple Music, with other people's album covers in it. |
-| G1 | In. The public .com page on godaddy.com, December 29, 2026 |
+| G1 | In. The gTLD table on godaddy.com/domains/gtld-domain-names, December 29, 2026, with the Business filter on. Aimen: the table took the most effort. GoDaddy turns automated browsers away, so it comes from an ordinary browser window. |
 | G2 | Missing: which public page shows the right-to-left layout? |
 | V1 | Left out. No picture of the internal store app exists. |
 
@@ -31,6 +31,7 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 
 - Pause on "By hand / Automated" shows the whole chart instead of freezing halfway, as in the design code.
 - With reduced motion on, the animations start still, but Play still works.
+- Work has no Ramblett on it (Aimen, December 29: it has its own page). On a phone the header has room for one page link: Work, or Ramblett when you are on Work.
 - The 404 page has its own few words, because the design has none for it.
 - `llms.txt` is gone: it was made from the old site's text. `vercel.json` is gone: it sent every address to the home page.
 - The clip, theme-matched pictures and comparisons were tested with throwaway files that aren't in the repo.

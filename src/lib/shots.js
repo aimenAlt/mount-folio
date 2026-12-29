@@ -55,7 +55,7 @@ export const shots = {
     width: 2240,
     height: 1400,
     half: true,
-    alt: 'The public .com domain page on godaddy.com, with a price, a domain search box and four short reasons to buy.',
+    alt: 'The public gTLD page on godaddy.com. A table lists domain extensions with a Register Now button each, beside a search box and filters for status and category. Business is chosen.',
     any: 'domain-page'
   }
 };
