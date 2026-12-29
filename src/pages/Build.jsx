@@ -50,7 +50,7 @@ export default function Build() {
         <a className="tap link-strong" href="/ramblett/">Back to Ramblett</a>
         <h1 className="page-title">I led it. AI agents built it.</h1>
         <p className="intro">
-          I acted as founder and CTO. I decided what to build, what to charge and what to leave out, and the agents built
+          I acted as CTO. I decided what to build, what to charge and what to leave out, and the agents built
           in parallel.
         </p>
       </section>
