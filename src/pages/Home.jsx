@@ -32,7 +32,7 @@ function Hero() {
           </h2>
           {withClip && (
             <>
-              <p>Ramblett, recorded on an iPhone.</p>
+              <p>Ramblett on iPhone.</p>
               <ClipButton clip={clip} />
             </>
           )}

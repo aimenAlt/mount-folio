@@ -69,6 +69,11 @@
   gap: 40px 32px;
   padding-top: 40px;
 
+  // With fewer than four, none grows past its size in a full row.
+  figure {
+    max-width: 264px;
+  }
+
   @include phone {
     gap: 24px 16px;
   }

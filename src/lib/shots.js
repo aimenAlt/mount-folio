@@ -29,6 +29,33 @@ export const shots = {
     alt: 'The week view of the Ramblett calendar on the web, with five events and a to-do on their days.',
     light: 'calendar-week-light',
     dark: 'calendar-week-dark'
+  },
+  clip: {
+    width: 886,
+    height: 1920,
+    alt: 'Ramblett on iPhone. One typed sentence was saved as four items: a dentist event, a to-do, a grocery list and a note.',
+    any: 'clip'
+  },
+  capture: {
+    width: 1000,
+    height: 2173,
+    alt: 'Typing into the Ramblett capture box on iPhone. Under the words it says they look like an event, a to-do and a note.',
+    light: 'capture-light',
+    dark: 'capture-dark'
+  },
+  sortedItems: {
+    width: 1000,
+    height: 2173,
+    alt: 'A Ramblett card on iPhone showing what one capture became: an event, a to-do, a note and an item added to the grocery list.',
+    light: 'sorted-items-light',
+    dark: 'sorted-items-dark'
+  },
+  domainPage: {
+    width: 2240,
+    height: 1400,
+    half: true,
+    alt: 'The public .com domain page on godaddy.com, with a price, a domain search box and four short reasons to buy.',
+    any: 'domain-page'
   }
 };
 

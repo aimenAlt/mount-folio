@@ -4,19 +4,22 @@ What was left out of this build, and why. This file and `redesign-review/` are n
 
 ## To do before launch
 
-1. **Pictures.** The `portfolio-shots` branch only had R2 and R3 (the web shots) at commit `d7bf86f`, and both are in. The other slots are ready: see "Pictures" in `DESIGN.md`.
-2. **"See every screen"** on the home page leads to Work, which shows only those two screens so far. The words are unchanged.
+1. **Two Android pictures** (R6 to-dos, R7 a reminder), from the emulator on the Mac. Until then the phone rows show two pictures at their normal size.
+2. **"See every screen"** on the home page leads to Work, which shows the web, the iPhone and the GoDaddy page.
 
-## Left out: pictures
+## Pictures
 
-| Slot | What was removed |
+| Slot | State |
 | --- | --- |
-| R1 | The phone clip, its Pause button and "Ramblett, recorded on an iPhone." The panels stay, with larger text on Home and two columns on Ramblett. |
-| R4 to R7 | The phone shots and their captions |
-| D1, D2 | Both comparisons and their text, plus the heading "Nothing visual changed without a before and after I approved" and the line under it |
-| D3 | The comparison, "Measured against Apple's own apps" and its text |
-| G1, G2 | The pictures only. Both projects are text. godaddy.com is blocked in the build session. |
-| V1 | The picture only. The project is text. |
+| R1 | In. A 14-second loop of the real app in Apple's iPhone simulator, made-up content. It opens on the saved card, so the still picture tells the story too. The caption says "Ramblett on iPhone.", because it was not filmed on a phone in someone's hand. |
+| R2, R3 | In (web) |
+| R4, R5 | In, light and dark, iPhone simulator |
+| R6, R7 | Missing: Android emulator |
+| D1, D2 | Missing: our old pictures of the rejected versions show private content. They need to be made again. |
+| D3 | Left out. It needs a picture of Apple Music, with other people's album covers in it. |
+| G1 | In. The public .com page on godaddy.com, December 29, 2026 |
+| G2 | Missing: which public page shows the right-to-left layout? |
+| V1 | Left out. No picture of the internal store app exists. |
 
 ## Left out: missing information
 
