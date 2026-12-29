@@ -26,14 +26,14 @@ export const shots = {
     width: 2240,
     height: 1400,
     half: true,
-    alt: 'The week view of the Ramblett calendar on the web, with five events and a to-do on their days.',
+    alt: 'The week view of the Ramblett calendar on the web, with events and to-dos on their days.',
     light: 'calendar-week-light',
     dark: 'calendar-week-dark'
   },
   clip: {
     width: 886,
     height: 1920,
-    alt: 'Ramblett on iPhone. One typed sentence was saved as a dentist event, a to-do, a grocery item and a note.',
+    alt: 'Ramblett on iPhone. One typed sentence was saved as a dentist event, a to-do and a note.',
     light: 'clip-light',
     dark: 'clip-dark'
   },
@@ -47,7 +47,7 @@ export const shots = {
   sortedItems: {
     width: 1000,
     height: 2173,
-    alt: 'A Ramblett card on iPhone showing what one capture became: an event, a to-do, a note and an item added to the grocery list.',
+    alt: 'A Ramblett card on iPhone showing what one capture became: an event, a to-do and a note.',
     light: 'sorted-items-light',
     dark: 'sorted-items-dark'
   },
