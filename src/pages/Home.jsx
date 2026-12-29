@@ -105,7 +105,7 @@ function HowIUseAi() {
             <p className="mode__context">My own product, built from nothing.</p>
           </div>
           <ul>
-            <li>I acted as founder and CTO: I decided what to build, what to charge and what to leave out.</li>
+            <li>I acted as CTO: I decided what to build, what to charge and what to leave out.</li>
             <li>I set the rules and standards, and the agents built in parallel.</li>
             <li>
               A large test suite, independent reviews, release gates on real device sizes and spending limits kept it
