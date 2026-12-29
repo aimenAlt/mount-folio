@@ -139,7 +139,7 @@ const DECISIONS = [
   },
   {
     title: 'A staged launch',
-    text: 'Testers, then web and Android, then the public iPhone release, with a written bar for known flaws.',
+    text: 'Testers first, then the public release, with a written bar for known flaws.',
     gaveUp: 'Reaching everyone on day one.',
     why: 'To test real purchases before the public iPhone launch.'
   },

@@ -23,8 +23,8 @@ const ROLES = [
 
 const NUMBERS = [
   ['3,200+', 'commits in about six weeks, October to November 2026'],
-  ['397', 'example captures that every change to the AI is tested on'],
-  ['17', 'pass-or-fail checks on accuracy, speed and cost before release']
+  ['419', 'example captures that every change to the AI is tested on'],
+  ['18', 'pass-or-fail checks on accuracy, speed and cost before release']
 ];
 
 const PARTS = [
@@ -39,7 +39,7 @@ const PARTS = [
 
 const HARD = [
   ['Staying up when an AI provider goes down', 'After a live outage I separated provider failures from bad input. Captures now wait and retry, and a second provider can take over.'],
-  ['Good answers at a low cost', 'A fast, cheap model goes first and a stronger one steps in only when the answer is weak. No change ships if the average test capture costs more than $0.0005.'],
+  ['Good answers at a low cost', 'A fast, cheap model does the sorting, and a second provider stands by. No change ships if the average test capture gets too expensive or too slow.'],
   ['Never losing a thought', "Every capture gets its ID on the device, so a retry can't create a duplicate and a dropped connection can't lose it."]
 ];
 
