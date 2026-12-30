@@ -1,5 +1,6 @@
 import React from 'react';
 import Activity from './Activity.jsx';
+import { GODADDY_GLANCE } from '../lib/godaddy.js';
 import './AtAGlance.scss';
 
 const Glyph = ({ children }) => (
@@ -13,7 +14,7 @@ const PROJECTS = [
   {
     href: '/godaddy/',
     name: 'GoDaddy',
-    text: 'Domain pages and release automation',
+    text: GODADDY_GLANCE,
     icon: <Glyph><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" /></Glyph>
   },
   { href: '/projects/#mimi-money', name: 'Mimi Money', text: 'What is safe to spend until payday', icon: APP('mimi') },

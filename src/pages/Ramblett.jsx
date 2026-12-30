@@ -223,8 +223,8 @@ export default function Ramblett() {
           Ramblett sorts whatever you say into notes, <span className="nowrap">to-dos</span> and events
         </h1>
         <p className="intro">
-          I designed it, made the product and business decisions, and directed the AI agents that built it. It is in
-          private beta on iPhone, Android and the web, from one codebase.
+          I designed it, made the product and business decisions, and directed the AI agents that built it. Anyone
+          can use it on the web, and the iPhone and Android apps are in beta. One codebase runs all three.
         </p>
         <a className="tap link-strong case-head__visit" href="https://ramblett.com">Visit ramblett.com</a>
       </section>
@@ -236,7 +236,7 @@ export default function Ramblett() {
       <section className="wrap section" aria-labelledby="now">
         <div className="split standing">
           <h2 id="now" className="section-title">Where it stands</h2>
-          <p>Private beta, on Apple TestFlight, Google Play testing and the web.</p>
+          <p>Open to anyone on the web. In beta on iPhone through Apple TestFlight and on Android through Google Play testing.</p>
         </div>
       </section>
     </>

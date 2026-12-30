@@ -77,7 +77,7 @@ function Ramblett() {
         </div>
         <div>
           <h3>Where it stands</h3>
-          <p className="soft">In private beta. One codebase runs on iPhone, Android and the web.</p>
+          <p className="soft">Anyone can use it on the web. The iPhone and Android apps are in beta. One codebase runs all three.</p>
         </div>
       </div>
     </section>

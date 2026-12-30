@@ -10,7 +10,7 @@
  *
  * Names: clip, sortedDay, calendarWeek, capture, sortedItems, todos, reminder,
  * glassBefore, glassAfter, barBefore, barAfter, tabRamblett, tabAppleMusic,
- * mimiClip, mimiSpending, mimiQuestions, mimiIous, domainPage, rightToLeft.
+ * mimiClip, mimiSpending, mimiQuestions, mimiIous, domainPage, domainPagePhone, rightToLeft.
  * DESIGN.md says which slot of the design each one fills.
  */
 export const shots = {
@@ -83,8 +83,14 @@ export const shots = {
     width: 2240,
     height: 1400,
     half: true,
-    alt: 'The public gTLD page on godaddy.com. A table lists domain extensions with a Register Now button each, beside a search box and filters for status and category. Business is chosen.',
+    alt: 'The public page of domain extensions on godaddy.com. A table lists domain extensions with a Register Now button each, beside a search box and filters for status and category. Business is chosen.',
     any: 'domain-page'
+  },
+  domainPagePhone: {
+    width: 694,
+    height: 669,
+    alt: 'Part of the table on the public page of domain extensions on godaddy.com: agency, associates, business, careers and center, each with a Register Now button.',
+    any: 'domain-page-phone'
   }
 };
 

@@ -1,3 +1,4 @@
+import { GODADDY_DESCRIPTION } from './lib/godaddy.js';
 import Build from './pages/Build.jsx';
 import GoDaddy from './pages/GoDaddy.jsx';
 import Home from './pages/Home.jsx';
@@ -29,7 +30,7 @@ export const routes = [
     path: '/godaddy/',
     Page: GoDaddy,
     title: 'GoDaddy | Aimen Altaiyeb',
-    description: 'My work at GoDaddy: the gTLD domain page, release automation for a shared component library, and a customer-facing website for three brands.'
+    description: GODADDY_DESCRIPTION
   },
   {
     path: '/projects/',

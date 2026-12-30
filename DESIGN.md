@@ -92,9 +92,20 @@ To add one:
 | `tabRamblett`, `tabAppleMusic` | D3 | Ramblett, only as a pair |
 | `mimiClip`, `mimiSpending` | none, added December 29 | Home and Other projects, only together |
 | `mimiQuestions`, `mimiIous` | none, added December 29 | Other projects |
-| `domainPage` | G1 | GoDaddy |
+| `domainPage` | G1 | GoDaddy, wider than 640 px |
+| `domainPagePhone` | G1 | GoDaddy, up to 640 px |
 | `rightToLeft` | G2 | not shown yet |
+
+`domainPagePhone` is cut from `domain-page.jpg`: the first five rows of the table, with the column of extension names set next to the column of Register Now buttons. The "Now available for registration" column between them is left out, so that the rest can be read on a phone.
+
+## GoDaddy page
+
+In this order: the head (title, intro, roles), Working with the marketing team, Release automation (three numbers, then ReleaseSteps), Shared components for three brands, Domain product page, Keeping the website running, How I work with a team. The work with the business side comes first because it is Aimen's main work there (December 29, 2026); on Home it is the first GoDaddy row, before Release automation and Domain product page. The words are in `src/lib/godaddy.js`.
+
+Aimen confirmed the details on December 29, 2026. "8 engineers" stays out, because it only counted who merged. 4.9 days is the leading number, on Home too.
+
+Ramblett is not in private beta (Aimen, December 29, 2026): anyone can use it on the web. Only the iPhone and Android apps are in beta.
 
 ## Words
 
-Every claim comes from the approved design. Don't add numbers or claims, and never publish text in square brackets. `[PHONE_1]` and `[EMAIL_1]` in the privacy example are real content.
+Every claim comes from the approved design, and GoDaddy's from the details Aimen confirmed. Don't add numbers or claims, and never publish text in square brackets. `[PHONE_1]` and `[EMAIL_1]` in the privacy example are real content.

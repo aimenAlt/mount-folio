@@ -1,0 +1,52 @@
+@use '../styles/tokens' as *;
+
+.godaddy-roles {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.godaddy-text {
+  margin-top: 16px;
+  max-width: 40em;
+  text-wrap: pretty;
+}
+
+// The build page's numbers. Three across as soon as there is room, one above another before that.
+.who__numbers.godaddy-numbers {
+  --min: 260px;
+  margin-top: 40px;
+
+  @media (min-width: 701px) and (max-width: 939px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dt {
+    max-width: 24em;
+    text-wrap: pretty;
+  }
+}
+
+.godaddy-rows .row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+
+  @include phone {
+    gap: 8px;
+  }
+}
+
+.shot.godaddy-table {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .shot.godaddy-table {
+    display: block;
+    max-width: 440px;
+  }
+
+  .shot.godaddy-whole {
+    display: none;
+  }
+}

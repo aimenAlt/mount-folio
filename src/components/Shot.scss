@@ -14,6 +14,12 @@
     border-radius: 20px;
   }
 
+  // The table of the domain page, cut for phones.
+  &--table {
+    aspect-ratio: 694 / 669;
+    border-radius: 12px;
+  }
+
   &--thumb {
     flex: none;
     width: 128px;
