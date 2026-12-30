@@ -69,6 +69,13 @@
     stroke-linejoin: round;
   }
 
+  &__glyph--godaddy {
+    padding: 9px;
+    background: #1bdbdb;
+    fill: #111;
+    stroke: none;
+  }
+
   strong {
     display: block;
     font-size: 18px;

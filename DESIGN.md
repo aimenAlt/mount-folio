@@ -98,6 +98,8 @@ To add one:
 
 `domainPagePhone` is cut from `domain-page.jpg`: the first five rows of the table, with the column of extension names set next to the column of Register Now buttons. The "Now available for registration" column between them is left out, so that the rest can be read on a phone.
 
+The overview on Home shows GoDaddy's own logo on its teal (#1bdbdb), unchanged, as the employer (Aimen, December 29, 2026). It is the one color outside the palette.
+
 ## GoDaddy page
 
 In this order: the head (title, intro, roles), Working with the marketing team, Release automation (three numbers, then ReleaseSteps), Shared components for three brands, Domain product page, Keeping the website running, How I work with a team. The work with the business side comes first because it is Aimen's main work there (December 29, 2026); on Home it is the first GoDaddy row, before Release automation and Domain product page. The words are in `src/lib/godaddy.js`.
