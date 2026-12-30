@@ -18,8 +18,8 @@ function Hero() {
       <div className="hero__text">
         <h1 className="hero__title">I design and ship products end to end.</h1>
         <p className="hero__lead">
-          Software engineer at GoDaddy, five years on customer-facing web products. Ramblett is my own app: I designed
-          it, made the product and business decisions, and directed the AI agents that built it.
+          Software engineer at GoDaddy, five years building web products. Ramblett is my own app: I designed it, made
+          the product and business decisions, and directed the AI agents that built it.
         </p>
         <div className="hero__actions">
           <a className="cta" href={`mailto:${EMAIL}`}>Email me</a>
@@ -64,15 +64,14 @@ function Ramblett() {
         <div>
           <h3>What I did</h3>
           <p className="soft">
-            I designed it, made the product and business decisions, set the architecture and directed the AI agents that
-            built it.
+            I designed it, made the product and business decisions, and set the architecture.
           </p>
         </div>
         <div>
           <h3>What was hard</h3>
           <p className="soft">
-            Keeping personal details away from the AI. Phone numbers and email addresses are stripped before any model
-            sees the text.
+            Keeping private details from the AI. Phone numbers, email addresses and card numbers are masked before the
+            AI sorts the text.
           </p>
         </div>
         <div>
@@ -92,7 +91,7 @@ function HowIUseAi() {
       <div className="columns modes">
         <div className="mode">
           <div>
-            <h3>At GoDaddy, I approve every change</h3>
+            <h3>At GoDaddy, I approve every change the AI makes</h3>
             <p className="mode__context">An established codebase, where a mistake is costly.</p>
           </div>
           <ul>
@@ -100,7 +99,7 @@ function HowIUseAi() {
             <li>It never commits or pushes.</li>
             <li>I review every change, run the tests locally, then commit and push myself.</li>
           </ul>
-          <p className="mode__result">I get the speed without adding risk to code other people depend on.</p>
+          <p className="mode__result">I get the speed and stay responsible for every change.</p>
         </div>
         <div className="mode mode--stage">
           <div>
@@ -108,14 +107,14 @@ function HowIUseAi() {
             <p className="mode__context">My own product, built from nothing.</p>
           </div>
           <ul>
-            <li>I acted as CTO: I decided what to build, what to charge and what to leave out.</li>
+            <li>I decided what to build, what to charge and what to leave out.</li>
             <li>I set the rules and standards, and the agents built in parallel.</li>
             <li>
               A large test suite, independent reviews, release gates on real device sizes and spending limits kept it
               safe.
             </li>
           </ul>
-          <p className="mode__result">I ship what one engineer normally couldn't, at a quality I'd sign.</p>
+          <p className="mode__result">That is how one person builds one app for iPhone, Android and the web.</p>
         </div>
       </div>
       <div className="ai-flow"><AgentFlow /></div>

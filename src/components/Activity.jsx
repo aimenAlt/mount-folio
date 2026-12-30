@@ -20,7 +20,7 @@ export default function Activity() {
       </svg>
       <p>
         <strong>{number(year)} contributions</strong> on <a href={GITHUB}>GitHub</a> in the last 12 months. Most of them
-        are Ramblett, where I direct the agents that write the code.
+        are Ramblett, built with AI agents.
       </p>
     </div>
   );

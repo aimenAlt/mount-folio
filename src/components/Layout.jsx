@@ -101,7 +101,7 @@ function Footer() {
     <footer className="wrap footer">
       <div className="footer__inner">
         <div className="footer__ask">
-          <h2 className="section-title">Have a product that needs building?</h2>
+          <h2 className="section-title">Get in touch</h2>
           <div className="footer__email">
             <a className="cta" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
             <CopyAddress />

@@ -10,11 +10,11 @@ const ROLES = [
     'What good enough means, and what ships'
   ]],
   ['Agents did', [
-    'Wrote the code from my briefs',
+    'Wrote the code from written briefs',
     'Wrote and ran the tests',
     'Reviewed the work independently'
   ]],
-  ['Gates stopped', [
+  ['Checks blocked', [
     'Bug fixes without a failing test first',
     'AI changes that missed the accuracy or cost bar',
     'Spending past a fixed daily limit'
@@ -28,13 +28,13 @@ const NUMBERS = [
 ];
 
 const PARTS = [
-  ['Agent roles', 'Intern, junior, senior and an independent, read-only reviewer. Each has its own model, tools and limits.'],
-  ['Bug reports from screenshots', 'A skill turns my screenshots and a few words into a filed, labelled report.'],
-  ['Session briefing', 'A hook gives every new agent session the open work nobody has triaged yet.'],
-  ['Safety guard', 'It blocks dangerous commands and edits to protected files.'],
-  ['Release gate', 'One command runs every test tier on web and on real device sizes. It refuses a store build unless every device passed on that exact commit.'],
-  ['Test protection', "A check flags any change that loosens a test, so an agent can't pass by weakening one."],
-  ['Written protocol', 'Every agent gets the rules and a brief before it starts.']
+  ['Agent roles', 'Intern, junior, senior and an independent, read-only reviewer. Each had its own model, tools and limits.'],
+  ['Bug reports from screenshots', 'A skill turned my screenshots and a few words into a filed, labelled report.'],
+  ['Session briefing', 'A hook gave every new agent session the open work nobody had triaged yet.'],
+  ['Safety guard', 'It blocked dangerous commands and edits to protected files.'],
+  ['Release gate', 'One command ran every test tier on web and on real device sizes. It refused a store build unless every device had passed on that exact commit.'],
+  ['Test protection', 'A check flagged any change that loosened a test, so a weakened test got noticed.'],
+  ['Written protocol', 'Every agent got the rules and a brief before it started.']
 ];
 
 const HARD = [
@@ -50,8 +50,7 @@ export default function Build() {
         <a className="tap link-strong" href="/ramblett/">Back to Ramblett</a>
         <h1 className="page-title">I led it. AI agents built it.</h1>
         <p className="intro">
-          I acted as CTO. I decided what to build, what to charge and what to leave out, and the agents built
-          in parallel.
+          I decided what to build, what to charge and what to leave out, and the agents built in parallel.
         </p>
       </section>
 

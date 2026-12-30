@@ -6,7 +6,7 @@ import './Ramblett.scss';
 
 const CAPTURE_STEPS = [
   ['It saves on the device first.', "Offline works too. It syncs when there's a connection."],
-  ['Private details come out.', 'Phone numbers and email addresses are replaced with labels.'],
+  ['Contact and card details come out.', 'Phone numbers, email addresses and card numbers are replaced with labels.'],
   ['Code reads the dates, AI does the sorting.', 'One model call, checked against a fixed format.'],
   ["Items land where you'd look.", 'Notes, to-dos and events, with dates and reminders.']
 ];
@@ -70,7 +70,7 @@ const REVISIONS = [
 function Design() {
   return (
     <section className="wrap section design" aria-labelledby="design">
-      <h2 id="design" className="section-title">I designed every screen</h2>
+      <h2 id="design" className="section-title">I decided how every screen looks</h2>
       <p className="design__statement">
         I want it calm and beautiful, with as little text as possible, and native on each platform.
       </p>
@@ -116,9 +116,9 @@ function Design() {
 
 const DECISIONS = [
   {
-    title: 'Strip private details before the AI',
-    text: 'Phone numbers and email addresses come out first.',
-    gaveUp: 'Engineering time, spent proving it.',
+    title: 'Mask contact and card details before the AI',
+    text: 'Phone numbers, email addresses and card numbers are replaced with labels first.',
+    gaveUp: 'Engineering time, spent checking that it works.',
     why: "Privacy is the product's promise."
   },
   {
@@ -135,18 +135,18 @@ const DECISIONS = [
     title: 'One codebase, one backend service',
     text: 'Daily caps on AI spend, and a backup provider.',
     gaveUp: 'Some control. I accept platform limits and some lock-in.',
-    why: 'To keep costs under control.'
+    why: 'To keep costs down.'
   },
   {
     title: 'A staged launch',
-    text: 'Testers first, then the public release, with a written bar for known flaws.',
+    text: 'Testers first on phones, then the public release.',
     gaveUp: 'Reaching everyone on day one.',
     why: 'To test real purchases before the public iPhone launch.'
   },
   {
-    title: 'Main jobs hold the release',
-    text: 'Anything that breaks one stops it.',
-    gaveUp: 'Fixing every cosmetic flaw first.',
+    title: 'If a main job breaks, nothing ships',
+    text: 'A main job is what people open the app to do.',
+    gaveUp: 'Fixing every small cosmetic flaw first.',
     why: 'To balance quality against speed.'
   }
 ];
@@ -176,7 +176,8 @@ function Privacy() {
     <section className="wrap section" aria-labelledby="privacy">
       <h2 id="privacy" className="section-title">Private by design</h2>
       <p className="soft privacy__intro">
-        The text is cleaned before it reaches any AI model. Your saved note keeps the original.
+        Phone numbers, email addresses and card numbers are masked before the AI sorts the text. Your saved note keeps
+        the original.
       </p>
       <div>
         <div className="row privacy__example">

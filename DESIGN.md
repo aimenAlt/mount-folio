@@ -56,12 +56,12 @@ Large titles are bold with tight spacing, from -0.02em to -0.03em.
 ## Components
 
 - **Main button** (`.cta`): amber, 48 px tall, for email only.
-- **Navigation**: Home, Ramblett, GoDaddy, Other projects (Aimen, December 29). Under Other projects: Mimi Money and Open source, as a menu on hover and by keyboard, and as links at the top of that page. Up to 900 px the pages have a row of their own, so nothing is hidden behind a button. The old `/work/` leads on to `/godaddy/`.
-- **At a glance** (`.glance`): under the top of Home, everything he made in four short lines with icons. The idea is from ch.sh, the site Aimen took as a starting point: see it all at once, then read. Under it the last 30 days on GitHub (`.activity`), read once a day by `scripts/activity.mjs`; the sentence beside it says that agents write most of it.
+- **Navigation**: Home, Ramblett, GoDaddy, Other projects. Under Other projects: Mimi Money and Open source, as a menu on hover and by keyboard, and as links at the top of that page. Up to 900 px the pages have a row of their own, so nothing is hidden behind a button. The old `/work/` leads on to `/godaddy/`.
+- **At a glance** (`.glance`): under the top of Home, all the work in four short lines with icons, to be seen at once before reading. Under it the last 30 days on GitHub (`.activity`), read once a day by `scripts/activity.mjs`.
 - **Links** (`.tap`): underlined, at least 44 px tall. `.link-strong` marks the next step in a section.
 - **Row** (`.row`): columns between thin rules, stacked on phones.
 - **Navy panel** (`.stage`): for Ramblett.
-- **Green panel** (`.mimi`): for Mimi Money, in the app's own color. It comes after GoDaddy and stays smaller than Ramblett, which is the star.
+- **Green panel** (`.mimi`): for Mimi Money, in the app's own color. It comes after GoDaddy and stays smaller than Ramblett.
 - **Theme switch**: a moon in light, a sun in dark: the theme it switches to. Screen readers hear it in words. The system decides until a visitor chooses. Every picture of Ramblett and the film exist in both themes and change with it: the new pictures are loaded first, then the browser fades the page over (no fade with reduced motion).
 - **Shot, Clip**: pictures and the phone recordings. See below.
 - **AgentFlow, ReleaseSteps**: the two animations.
@@ -98,16 +98,12 @@ To add one:
 
 `domainPagePhone` is cut from `domain-page.jpg`: the first five rows of the table, with the column of extension names set next to the column of Register Now buttons. The "Now available for registration" column between them is left out, so that the rest can be read on a phone.
 
-The overview on Home shows GoDaddy's own logo on its teal (#1bdbdb), unchanged, as the employer (Aimen, December 29, 2026). It is the one color outside the palette.
+The overview on Home shows GoDaddy's own logo on its teal (#1bdbdb), unchanged. It is the one color outside the palette.
 
 ## GoDaddy page
 
-In this order: the head (title, intro, roles), Working with the marketing team, Release automation (three numbers, then ReleaseSteps), Shared components for three brands, Domain product page, Keeping the website running, How I work with a team. The work with the business side comes first because it is Aimen's main work there (December 29, 2026); on Home it is the first GoDaddy row, before Release automation and Domain product page. The words are in `src/lib/godaddy.js`.
-
-Aimen confirmed the details on December 29, 2026. "8 engineers" stays out, because it only counted who merged. 4.9 days is the leading number, on Home too. The numbers from before are never tied to his first workflow: that reads as if his own work had made it slow. Nothing about brand themes: the UX team developed that system, not he or his team. He did the whole move to React 19 on his own, in the library and in the rendering layer, so never "helped".
-
-Ramblett is not in private beta (Aimen, December 29, 2026): anyone can use it on the web. Only the iPhone and Android apps are in beta.
+In this order: the head (title, intro, roles), Working with the marketing team, Release automation (three numbers, then ReleaseSteps), Shared components for three brands, Domain product page, Keeping the website running, How I work with a team. The words are in `src/lib/godaddy.js`.
 
 ## Words
 
-Every claim comes from the approved design, and GoDaddy's from the details Aimen confirmed. Don't add numbers or claims, and never publish text in square brackets. `[PHONE_1]` and `[EMAIL_1]` in the privacy example are real content.
+Plain, literal sentences. Don't add numbers or claims that aren't checked, and never publish text in square brackets. `[PHONE_1]` and `[EMAIL_1]` in the privacy example are real content.

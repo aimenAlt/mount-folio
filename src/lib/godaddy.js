@@ -1,6 +1,6 @@
 /**
  * Every sentence about GoDaddy, so that one can be changed without touching the layout.
- * DESIGN.md says what Aimen confirmed. The ReleaseSteps animation keeps its own words.
+ * The ReleaseSteps animation keeps its own words.
  */
 
 /** What Home and the GoDaddy page both say. */
@@ -11,7 +11,7 @@ export const GODADDY = [
   {
     title: 'Customer-facing website',
     text: "My main work is with the business side: with the marketing team, I build web pages, components and experiments in React and Node.js and put them live. I'm on the website's on-call rotation.",
-    result: 'GoDaddy, Afternic and 123 Reg share its component library.'
+    result: 'On my own, I moved its rendering layer and the component library that three brands share to React 19.'
   },
   {
     title: 'Release automation',
@@ -36,21 +36,21 @@ export const GODADDY_PAGE = {
   marketing: {
     title: 'Working with the marketing team',
     lead: 'I work with the marketing team to build web pages, components and experiments and put them live on godaddy.com.',
-    text: 'An experiment, or A/B test, shows visitors two versions to see which one works better. Four components that began as experiments are now production components any page can use.'
+    text: 'An experiment, or A/B test, shows visitors two versions to see which one works better. I turned four components that began as experiments into production components any page can use.'
   },
   releases: {
     title: 'Release automation',
     lead: 'The website is built from a shared component library. Each new version of that library has to be brought into the website, and that used to be done by hand.',
     text: "I started with a workflow that engineers could run from GitHub. Then I wrote the design doc for a system that starts on its own, and built it with GitHub Actions, Node.js, Changesets and Syncpack. Each library release now becomes a checked pull request, which is a proposed change to the website's code.",
     numbers: [
-      ['4.9 days', "or less for nine out of ten library releases to be added to the website's code. Before this system, it took 12.8 days."],
-      ['1 day', 'for a typical release. Before, it took 2.8 days.'],
-      ['39', "automated library updates added to the website's code since May 2026. They include work from other teams."]
+      ['4.9 days', "or less for nine out of ten library releases to be added to the website's code. Before this system, it was 12.8 days."],
+      ['1 day', 'for a typical release. Before, it was 2.8 days.'],
+      ['39', "automated library updates added to the website's code since May 2026. They carry other teams' work too."]
     ]
   },
   components: {
     title: 'Shared components for three brands',
-    lead: 'I extend the React and TypeScript component library that GoDaddy, Afternic and 123 Reg share, so no brand needs its own copy of the code.',
+    lead: 'GoDaddy, Afternic and 123 Reg share one React and TypeScript component library, so no brand needs its own copy of the code. I extend it.',
     rows: [
       ['React 18 to 19', "On my own, I moved our large component library and the website's rendering layer to React 19."],
       ['Right-to-left layout', "I added right-to-left support with CSS logical properties, so the same component reads correctly in Arabic and English. I'm a native Arabic speaker, and teammates ask me to review Arabic pages."],

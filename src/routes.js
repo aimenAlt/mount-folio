@@ -12,7 +12,7 @@ export const routes = [
     path: '/',
     Page: Home,
     title: 'Aimen Altaiyeb | Software engineer',
-    description: 'I design and ship products end to end. Software engineer at GoDaddy, five years on customer-facing web products. Ramblett is my own app.'
+    description: 'I design and ship products end to end. Software engineer at GoDaddy, five years building web products. Ramblett is my own app.'
   },
   {
     path: '/ramblett/',
