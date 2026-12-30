@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Other projects | Aimen Altaiyeb</title>
+  <meta name="description" content="Mimi Money, a household finance app built around one number, and two open source projects for people who build with AI." />
+  <link rel="canonical" href="https://altaiyeb.info/projects/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Aimen Altaiyeb" />
+  <meta property="og:url" content="https://altaiyeb.info/projects/" />
+  <meta property="og:title" content="Other projects | Aimen Altaiyeb" />
+  <meta property="og:description" content="Mimi Money, a household finance app built around one number, and two open source projects for people who build with AI." />
+  <meta property="og:image" content="https://altaiyeb.info/og.png?v=9" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Aimen Altaiyeb. I design and ship products end to end." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Other projects | Aimen Altaiyeb" />
+  <meta name="twitter:description" content="Mimi Money, a household finance app built around one number, and two open source projects for people who build with AI." />
+  <meta name="twitter:image" content="https://altaiyeb.info/og.png?v=9" />
+  <meta name="twitter:image:alt" content="Aimen Altaiyeb. I design and ship products end to end." />
+  <meta name="author" content="Aimen Altaiyeb" />
+  <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#10132A" media="(prefers-color-scheme: dark)" />
+  <script>
+    // Runs before first paint, so a visitor who picked a theme never sees the other one.
+    // Keep the two colors in step with src/lib/theme.js.
+    (function (root) {
+      root.classList.add('js');
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'light' && theme !== 'dark') return;
+        root.dataset.theme = theme;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.content = theme === 'dark' ? '#10132A' : '#F6F7FA';
+        });
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" crossorigin src="/assets/index-7101003a.js"></script>
+  <link rel="stylesheet" href="/assets/index-1b33d15c.css">
+</head>
+
+<body>
+  <div id="root"><a class="skip" href="#main">Skip to content</a><header class="wrap header"><a class="tap header__name" href="/">Aimen Altaiyeb</a><nav class="header__nav" aria-label="Main"><a class="tap header__link " href="/">Home</a><a class="tap header__link " href="/ramblett/">Ramblett</a><a class="tap header__link " href="/godaddy/">GoDaddy</a><div class="header__menu"><a class="tap header__link " href="/projects/" aria-current="page"><span class="header__other">Other </span>projects<svg class="header__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg></a><ul class="header__list"><li><a href="/projects/#mimi-money">Mimi Money</a></li><li><a href="/projects/#open-source">Open source</a></li></ul></div></nav><div class="header__tools"><button type="button" class="tap header__theme needs-js"><span class="only-light"><svg class="header__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg><span class="visually-hidden">Switch to dark theme</span></span><span class="only-dark"><svg class="header__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path></svg><span class="visually-hidden">Switch to light theme</span></span></button><a class="cta header__cta" href="mailto:aimen.altaiyeb@gmail.com">Email<span class="header__me"> me</span></a></div></header><main id="main" tabindex="-1"><section class="wrap page-head"><h1 class="page-title">Other projects</h1><nav class="page-links" aria-label="On this page"><a class="tap" href="#mimi-money">Mimi Money</a><a class="tap" href="#open-source">Open source</a><a class="tap" href="#earlier">Earlier work</a></nav></section><section class="wrap page-first" aria-labelledby="mimi-money"><div class="mimi mimi--full"><div class="mimi__text"><h2 id="mimi-money" class="stage-title">Mimi Money</h2><p class="mimi__lead">Can we buy this? One number answers it: what is safe to spend until payday, after the bills that come first.</p><p>A private app for my household, on iPhone, Android and the web. I designed it and directed the AI agents that built it. The AI sorts purchases and asks when it isn&#x27;t sure. Tested code does every sum.</p><button type="button" class="clip-button needs-js">Pause clip</button><p class="mimi__note">The names and amounts shown are made up.</p></div><div class="mimi__phones"><div class="clip mimi__clip" data-playing="true"><span class="shot shot--phone "><picture class="only-light"><source srcSet="/shots/mimi-walkthrough-light.avif" type="image/avif"/><source srcSet="/shots/mimi-walkthrough-light.webp" type="image/webp"/><img src="/shots/mimi-walkthrough-light.jpg" width="886" height="1926" alt="Mimi Money on iPhone. One large number shows what is safe to spend until payday and what that is per day. Under it, a purchase is waiting for an answer." loading="lazy" decoding="async"/></picture><picture class="only-dark"><source srcSet="/shots/mimi-walkthrough-dark.avif" type="image/avif"/><source srcSet="/shots/mimi-walkthrough-dark.webp" type="image/webp"/><img src="/shots/mimi-walkthrough-dark.jpg" width="886" height="1926" alt="Mimi Money on iPhone. One large number shows what is safe to spend until payday and what that is per day. Under it, a purchase is waiting for an answer." loading="lazy" decoding="async"/></picture></span></div><span class="shot shot--phone mimi__still"><picture class="only-light"><source srcSet="/shots/mimi-spending-light.avif" type="image/avif"/><source srcSet="/shots/mimi-spending-light.webp" type="image/webp"/><img src="/shots/mimi-spending-light.jpg" width="1000" height="2174" alt="The spending screen of Mimi Money on iPhone. A ring shows the month by category, with the change since last month beside each one." loading="lazy" decoding="async"/></picture><picture class="only-dark"><source srcSet="/shots/mimi-spending-dark.avif" type="image/avif"/><source srcSet="/shots/mimi-spending-dark.webp" type="image/webp"/><img src="/shots/mimi-spending-dark.jpg" width="1000" height="2174" alt="The spending screen of Mimi Money on iPhone. A ring shows the month by category, with the change since last month beside each one." loading="lazy" decoding="async"/></picture></span><span class="shot shot--phone mimi__still"><picture class="only-light"><source srcSet="/shots/mimi-questions-light.avif" type="image/avif"/><source srcSet="/shots/mimi-questions-light.webp" type="image/webp"/><img src="/shots/mimi-questions-light.jpg" width="1000" height="2174" alt="The questions screen of Mimi Money on iPhone. It asks what a purchase was for, suggests two answers and can remember the choice." loading="lazy" decoding="async"/></picture><picture class="only-dark"><source srcSet="/shots/mimi-questions-dark.avif" type="image/avif"/><source srcSet="/shots/mimi-questions-dark.webp" type="image/webp"/><img src="/shots/mimi-questions-dark.jpg" width="1000" height="2174" alt="The questions screen of Mimi Money on iPhone. It asks what a purchase was for, suggests two answers and can remember the choice." loading="lazy" decoding="async"/></picture></span><span class="shot shot--phone mimi__still"><picture class="only-light"><source srcSet="/shots/mimi-ious-light.avif" type="image/avif"/><source srcSet="/shots/mimi-ious-light.webp" type="image/webp"/><img src="/shots/mimi-ious-light.jpg" width="1000" height="2174" alt="The IOUs screen of Mimi Money on iPhone. Two totals, owed to you and what you owe, above the people and dates." loading="lazy" decoding="async"/></picture><picture class="only-dark"><source srcSet="/shots/mimi-ious-dark.avif" type="image/avif"/><source srcSet="/shots/mimi-ious-dark.webp" type="image/webp"/><img src="/shots/mimi-ious-dark.jpg" width="1000" height="2174" alt="The IOUs screen of Mimi Money on iPhone. Two totals, owed to you and what you owe, above the people and dates." loading="lazy" decoding="async"/></picture></span></div></div></section><section class="wrap section" aria-labelledby="open-source"><h2 id="open-source" class="section-title page-title-gap">Open source</h2><div><div class="row godaddy__row"><div><h3 class="item-title"><a href="https://github.com/aimenAlt/green-but-broken">green-but-broken</a></h3><p>Fourteen bugs that green tests miss when coding agents write the code. Each has a small example to run and the cheap check that catches it.</p></div><p class="godaddy__result">Collected while building Ramblett with agents.</p></div><div class="row godaddy__row"><div><h3 class="item-title"><a href="https://github.com/aimenAlt/cheapest-that-passes">cheapest-that-passes</a></h3><p>Finds the cheapest AI model that gets your own examples right, says when a score could be luck, and gives you the code to use it.</p></div><p class="godaddy__result">One JSON file and no dependencies.</p></div></div></section><section class="wrap section" aria-labelledby="earlier"><h2 id="earlier" class="section-title">Earlier work</h2><p class="lead">For Verizon, through Revature, I built an internal store app in Angular on a PostgreSQL database, from registration and sign-in to browsing and checkout.</p></section></main><footer class="wrap footer"><div class="footer__inner"><div class="footer__ask"><h2 class="section-title">Have a product that needs building?</h2><a class="cta" href="mailto:aimen.altaiyeb@gmail.com">Email <!-- -->aimen.altaiyeb@gmail.com</a></div><nav class="footer__links" aria-label="Profiles"><a class="tap" href="/Aimen_Altaiyeb_Resume.pdf">Résumé (PDF)</a><a class="tap" href="https://linkedin.com/in/aimen-altaiyeb">LinkedIn</a><a class="tap" href="https://github.com/aimenAlt">GitHub</a><span class="tap soft">Austin, TX (Remote)</span></nav></div></footer></div>
+  
+</body>
+
+</html>
