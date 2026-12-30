@@ -1,5 +1,6 @@
 import React from 'react';
 import AgentFlow from '../components/AgentFlow.jsx';
+import AtAGlance from '../components/AtAGlance.jsx';
 import { Clip, ClipButton, useClip } from '../components/Clip.jsx';
 import MimiMoney from '../components/MimiMoney.jsx';
 import OpenSource from '../components/OpenSource.jsx';
@@ -164,6 +165,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <AtAGlance />
       <Ramblett />
       <HowIUseAi />
       <GoDaddy />

@@ -77,13 +77,35 @@ function Header({ path }) {
   );
 }
 
+/** For people whose browser opens no mail program. */
+function CopyAddress() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // The browser refused: the address stands on the button beside it.
+    }
+  };
+  return (
+    <button type="button" className="tap footer__copy needs-js" onClick={copy}>
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy address'}</span>
+    </button>
+  );
+}
+
 function Footer() {
   return (
     <footer className="wrap footer">
       <div className="footer__inner">
         <div className="footer__ask">
           <h2 className="section-title">Have a product that needs building?</h2>
-          <a className="cta" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
+          <div className="footer__email">
+            <a className="cta" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
+            <CopyAddress />
+          </div>
         </div>
         <nav className="footer__links" aria-label="Profiles">
           {__HAS_RESUME__ && <a className="tap" href={`/${RESUME}`}>Résumé (PDF)</a>}
