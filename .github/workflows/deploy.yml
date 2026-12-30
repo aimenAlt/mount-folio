@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - master
+  # Once a day, for the activity on Home.
+  schedule:
+    - cron: '17 10 * * *'
 
 permissions:
   contents: write
@@ -23,6 +26,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Read the activity on GitHub
+        run: node scripts/activity.mjs
 
       - name: Build the project
         run: npm run build

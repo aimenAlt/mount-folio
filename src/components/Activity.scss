@@ -1,0 +1,57 @@
+@use '../styles/tokens' as *;
+
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 28px;
+
+  &__bars {
+    flex: 0 0 300px;
+    height: 40px;
+  }
+
+  rect {
+    fill: var(--mac);
+  }
+
+  &__none {
+    opacity: 0.4;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  strong {
+    color: var(--ink);
+  }
+
+  @include phone {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__bars {
+      flex: none;
+      width: 100%;
+    }
+  }
+
+  // Once, when the page opens: the bars grow from left to right.
+  @media (prefers-reduced-motion: no-preference) {
+    rect {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: activity-grow 0.5s calc(var(--i) * 18ms) cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+    }
+  }
+}
+
+@keyframes activity-grow {
+  from {
+    transform: scaleY(0.05);
+  }
+}

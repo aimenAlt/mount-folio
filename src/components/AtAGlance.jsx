@@ -1,4 +1,5 @@
 import React from 'react';
+import Activity from './Activity.jsx';
 import './AtAGlance.scss';
 
 const Glyph = ({ children }) => (
@@ -41,6 +42,7 @@ export default function AtAGlance() {
           </li>
         ))}
       </ul>
+      <Activity />
     </section>
   );
 }

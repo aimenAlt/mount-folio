@@ -57,7 +57,7 @@ Large titles are bold with tight spacing, from -0.02em to -0.03em.
 
 - **Main button** (`.cta`): amber, 48 px tall, for email only.
 - **Navigation**: Home, Ramblett, GoDaddy, Other projects (Aimen, December 29). Under Other projects: Mimi Money and Open source, as a menu on hover and by keyboard, and as links at the top of that page. Up to 900 px the pages have a row of their own, so nothing is hidden behind a button. The old `/work/` leads on to `/godaddy/`.
-- **At a glance** (`.glance`): under the top of Home, everything he made in four short lines with icons. The idea is from ch.sh, the site Aimen took as a starting point: see it all at once, then read.
+- **At a glance** (`.glance`): under the top of Home, everything he made in four short lines with icons. The idea is from ch.sh, the site Aimen took as a starting point: see it all at once, then read. Under it the last 30 days on GitHub (`.activity`), read once a day by `scripts/activity.mjs`; the sentence beside it says that agents write most of it.
 - **Links** (`.tap`): underlined, at least 44 px tall. `.link-strong` marks the next step in a section.
 - **Row** (`.row`): columns between thin rules, stacked on phones.
 - **Navy panel** (`.stage`): for Ramblett.
