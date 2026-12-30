@@ -1,0 +1,43 @@
+@use '../styles/tokens' as *;
+
+.page-head {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 16px;
+}
+
+.page-first {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+.page-picture {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+}
+
+.page-caption {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.page-rows,
+.page-title-gap {
+  margin-bottom: 24px;
+}
+
+.page-rows {
+  margin-top: 24px;
+}
+
+// A link from the menu lands with room above the heading.
+#mimi-money,
+#open-source,
+#earlier {
+  scroll-margin-top: 32px;
+}

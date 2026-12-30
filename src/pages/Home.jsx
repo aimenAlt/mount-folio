@@ -1,8 +1,10 @@
 import React from 'react';
 import AgentFlow from '../components/AgentFlow.jsx';
 import { Clip, ClipButton, useClip } from '../components/Clip.jsx';
-import ReleaseSteps from '../components/ReleaseSteps.jsx';
+import MimiMoney from '../components/MimiMoney.jsx';
+import OpenSource from '../components/OpenSource.jsx';
 import Shot from '../components/Shot.jsx';
+import { GODADDY, GODADDY_ROLES } from '../lib/godaddy.js';
 import { has } from '../lib/shots.js';
 import { EMAIL } from '../lib/site.js';
 import './Home.scss';
@@ -81,33 +83,6 @@ function Ramblett() {
   );
 }
 
-function MimiMoney() {
-  const clip = useClip();
-  if (!has('mimiClip', 'mimiSpending')) return null;
-  return (
-    <section className="wrap section" aria-labelledby="mimi">
-      <div className="mimi">
-        <div className="mimi__text">
-          <h2 id="mimi" className="stage-title">Mimi Money</h2>
-          <p className="mimi__lead">
-            Can we buy this? One number answers it: what is safe to spend until payday, after the bills that come first.
-          </p>
-          <p>
-            A private app for my household, on iPhone, Android and the web. I designed it and directed the AI agents
-            that built it. The AI sorts purchases and asks when it isn't sure. Tested code does every sum.
-          </p>
-          <ClipButton clip={clip} />
-          <p className="mimi__note">The names and amounts shown are made up.</p>
-        </div>
-        <div className="mimi__phones">
-          <Clip clip={clip} name="mimiClip" className="mimi__clip" />
-          <Shot name="mimiSpending" className="mimi__still" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function HowIUseAi() {
   return (
     <section className="wrap section" aria-labelledby="ai">
@@ -148,30 +123,12 @@ function HowIUseAi() {
   );
 }
 
-const GODADDY = [
-  {
-    title: 'Customer-facing website',
-    text: "I build and maintain it across React and the Node.js server layer that renders its content. I'm on its on-call rotation.",
-    result: 'It serves three brands, GoDaddy, Afternic and 123 Reg, from shared components.'
-  },
-  {
-    title: 'Domain product page',
-    text: 'I rebuilt the gTLD page and extended the domain availability and purchase integrations.',
-    result: 'It now runs on the shared component library.'
-  },
-  {
-    title: 'Release automation',
-    text: 'I built the system that turns each component library release into a checked pull request on the website.',
-    result: 'A typical library release now merges into the site in about a day, down from 2.8 days. Since May 2026, 39 automated updates have merged.'
-  }
-];
-
 function GoDaddy() {
   return (
     <section className="wrap section" aria-labelledby="godaddy">
       <h2 id="godaddy" className="section-title">GoDaddy</h2>
       <p className="godaddy__roles">
-        Software Development Engineer II since January 2025. Software Development Engineer from July 2022.
+        {GODADDY_ROLES}
       </p>
       <div>
         {GODADDY.map(({ title, text, result }) => (
@@ -184,33 +141,21 @@ function GoDaddy() {
           </div>
         ))}
       </div>
-      <ReleaseSteps />
+      <a className="tap link-strong godaddy__more" href="/godaddy/">See my work at GoDaddy</a>
     </section>
   );
 }
 
-function OtherWork() {
+function OtherProjects() {
   return (
     <section className="wrap section" aria-labelledby="other">
       <div className="other__head">
-        <h2 id="other" className="section-title">Other work</h2>
-        <a className="tap link-strong" href="/work/">See the Work page</a>
+        <h2 id="other" className="section-title">Other projects</h2>
+        <a className="tap link-strong" href="/projects/">See all of them</a>
       </div>
-      <ul className="rows columns other__list">
-        <li>
-          <Shot name="rightToLeft" shape="thumb" />
-          <div>
-            <h3>Right-to-left layout</h3>
-            <p>Shared GoDaddy components that read in either direction</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Internal store app</h3>
-            <p>Sign-up to checkout, for Verizon through Revature</p>
-          </div>
-        </li>
-      </ul>
+      <MimiMoney />
+      <h3 className="other__title">Open source</h3>
+      <OpenSource />
     </section>
   );
 }
@@ -222,8 +167,7 @@ export default function Home() {
       <Ramblett />
       <HowIUseAi />
       <GoDaddy />
-      <MimiMoney />
-      <OtherWork />
+      <OtherProjects />
     </>
   );
 }

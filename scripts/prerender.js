@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, routes, notFound, SITE, NAME, EMAIL, GITHUB, LINKEDIN, RESUME, LEGACY_RESUMES } = await import(
+const { render, routes, moved, notFound, SITE, NAME, EMAIL, GITHUB, LINKEDIN, RESUME, LEGACY_RESUMES } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -72,6 +72,16 @@ for (const route of [...routes, notFound]) {
   const file = path.join(dist, route.path.endsWith('/') ? `${route.path}index.html` : route.path);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
+}
+
+// Links to an old address were shared, so it stays and leads on. GitHub Pages can't redirect by itself.
+for (const [from, to] of Object.entries(moved)) {
+  const file = path.join(dist, from, 'index.html');
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(
+    file,
+    `<!doctype html><html lang="en"><meta charset="utf-8"><title>Moved | ${NAME}</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"><p>This page moved to <a href="${to}">${SITE}${to}</a>.</p></html>\n`
+  );
 }
 
 const lastmod = new Date().toISOString().slice(0, 10);

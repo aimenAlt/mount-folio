@@ -276,7 +276,17 @@
   }
 }
 
+.godaddy__more {
+  margin-top: 20px;
+}
+
 .other {
+  &__title {
+    margin: 48px 0 16px;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
   &__head {
     display: flex;
     flex-wrap: wrap;
@@ -284,24 +294,5 @@
     justify-content: space-between;
     gap: 8px 32px;
     margin-bottom: 24px;
-  }
-
-  &__list {
-    gap: 28px 48px;
-    align-items: start;
-
-    li {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    h3 {
-      font-size: 20px;
-    }
-
-    p {
-      color: var(--soft);
-    }
   }
 }

@@ -16,7 +16,9 @@ npm run preview  # serves dist/ the way GitHub Pages does, on http://localhost:4
 | `/` | `src/pages/Home.jsx` |
 | `/ramblett/` | `src/pages/Ramblett.jsx` |
 | `/ramblett/build/` | `src/pages/Build.jsx` |
-| `/work/` | `src/pages/Work.jsx` |
+| `/godaddy/` | `src/pages/GoDaddy.jsx` |
+| `/projects/` | `src/pages/Projects.jsx` |
+| `/work/` | leads on to `/godaddy/` (`moved` in `src/routes.js`) |
 | anything else | `src/pages/NotFound.jsx` |
 
 `src/routes.js` holds each page's address, title and description. `scripts/prerender.js` writes a real HTML file for each one, plus `404.html` and `sitemap.xml`, so every address works when opened directly.

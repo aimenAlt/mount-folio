@@ -38,7 +38,6 @@ Schibsted Grotesk, served from `public/fonts` (SIL Open Font License, `OFL.txt`)
 | `.hero__title` | Home h1 | 42 to 66 px |
 | `.page-title` | Other h1s | 42 to 72 px |
 | `.section-title` | Section h2 | 34 to 48 px |
-| `.work-title` | h2 on Work | 30 to 40 px |
 | `.stage-title` | h2 on a navy panel | 28 to 36 px |
 | `.item-title` | h3 in a row | 22 px |
 | `$text-large` | Statements | 21 to 27 px |
@@ -57,6 +56,7 @@ Large titles are bold with tight spacing, from -0.02em to -0.03em.
 ## Components
 
 - **Main button** (`.cta`): amber, 48 px tall, for email only.
+- **Navigation**: Home, Ramblett, GoDaddy, Other projects (Aimen, December 29). Under Other projects: Mimi Money and Open source, as a menu on hover and by keyboard, and as links at the top of that page. Up to 900 px the pages have a row of their own, so nothing is hidden behind a button. The old `/work/` leads on to `/godaddy/`.
 - **Links** (`.tap`): underlined, at least 44 px tall. `.link-strong` marks the next step in a section.
 - **Row** (`.row`): columns between thin rules, stacked on phones.
 - **Navy panel** (`.stage`): for Ramblett.
@@ -89,9 +89,10 @@ To add one:
 | `glassBefore`, `glassAfter` | D1 | Ramblett, only as a pair |
 | `barBefore`, `barAfter` | D2 | Ramblett, only as a pair |
 | `tabRamblett`, `tabAppleMusic` | D3 | Ramblett, only as a pair |
-| `mimiClip`, `mimiSpending` | none, added December 29 | Home, only together |
-| `domainPage` | G1 | Work |
-| `rightToLeft` | G2 | Home |
+| `mimiClip`, `mimiSpending` | none, added December 29 | Home and Other projects, only together |
+| `mimiQuestions`, `mimiIous` | none, added December 29 | Other projects |
+| `domainPage` | G1 | GoDaddy |
+| `rightToLeft` | G2 | not shown yet |
 
 ## Words
 

@@ -10,7 +10,7 @@
  *
  * Names: clip, sortedDay, calendarWeek, capture, sortedItems, todos, reminder,
  * glassBefore, glassAfter, barBefore, barAfter, tabRamblett, tabAppleMusic,
- * mimiClip, mimiSpending, domainPage, rightToLeft.
+ * mimiClip, mimiSpending, mimiQuestions, mimiIous, domainPage, rightToLeft.
  * DESIGN.md says which slot of the design each one fills.
  */
 export const shots = {
@@ -64,6 +64,20 @@ export const shots = {
     alt: 'The spending screen of Mimi Money on iPhone. A ring shows the month by category, with the change since last month beside each one.',
     light: 'mimi-spending-light',
     dark: 'mimi-spending-dark'
+  },
+  mimiQuestions: {
+    width: 1000,
+    height: 2174,
+    alt: 'The questions screen of Mimi Money on iPhone. It asks what a purchase was for, suggests two answers and can remember the choice.',
+    light: 'mimi-questions-light',
+    dark: 'mimi-questions-dark'
+  },
+  mimiIous: {
+    width: 1000,
+    height: 2174,
+    alt: 'The IOUs screen of Mimi Money on iPhone. Two totals, owed to you and what you owe, above the people and dates.',
+    light: 'mimi-ious-light',
+    dark: 'mimi-ious-dark'
   },
   domainPage: {
     width: 2240,

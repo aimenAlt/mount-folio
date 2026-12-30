@@ -1,8 +1,9 @@
 import Build from './pages/Build.jsx';
+import GoDaddy from './pages/GoDaddy.jsx';
 import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Projects from './pages/Projects.jsx';
 import Ramblett from './pages/Ramblett.jsx';
-import Work from './pages/Work.jsx';
 
 /** One entry per page. scripts/prerender.js writes an HTML file for each. */
 export const routes = [
@@ -25,12 +26,21 @@ export const routes = [
     description: 'I led it. AI agents built it. The roles, rules and release gates that let them work in parallel.'
   },
   {
-    path: '/work/',
-    Page: Work,
-    title: 'Work | Aimen Altaiyeb',
-    description: 'The GoDaddy domain product page and right-to-left layout, and an internal store app for Verizon, through Revature.'
+    path: '/godaddy/',
+    Page: GoDaddy,
+    title: 'GoDaddy | Aimen Altaiyeb',
+    description: 'My work at GoDaddy: the gTLD domain page, release automation for a shared component library, and a customer-facing website for three brands.'
+  },
+  {
+    path: '/projects/',
+    Page: Projects,
+    title: 'Other projects | Aimen Altaiyeb',
+    description: 'Mimi Money, a household finance app built around one number, and two open source projects for people who build with AI.'
   }
 ];
+
+/** Addresses that moved. scripts/prerender.js writes a page for each that leads on. */
+export const moved = { '/work/': '/godaddy/' };
 
 export const notFound = { path: '/404.html', Page: NotFound, title: 'Page not found | Aimen Altaiyeb' };
 

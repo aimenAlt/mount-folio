@@ -1,0 +1,111 @@
+@use '../styles/tokens' as *;
+
+// Mimi Money's own green, so the navy panel stays Ramblett's. Smaller than Ramblett on purpose.
+.mimi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px clamp(32px, 5vw, 72px);
+  padding: $stage-padding;
+  border-radius: 28px;
+  background: var(--mimi);
+  color: $on-stage;
+
+  &__text {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 470px;
+    min-width: 0;
+
+    p {
+      color: $on-mimi-soft;
+      text-wrap: pretty;
+    }
+  }
+
+  &__text &__lead {
+    font-size: $text-lead;
+    color: $on-stage;
+  }
+
+  &__text &__note {
+    font-size: 16px;
+  }
+
+  &__phones {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__clip {
+    width: 224px;
+  }
+
+  &__still {
+    width: 192px;
+  }
+
+  .clip-button {
+    border-color: #7fb3a3;
+  }
+
+  // Every screen: the text above, the film and three screens in a row.
+  &--full &__text {
+    flex-basis: 100%;
+    max-width: 640px;
+  }
+
+  &--full &__phones {
+    flex: 1 1 100%;
+    min-width: 0;
+    justify-content: space-between;
+    gap: clamp(16px, 2.4vw, 32px);
+  }
+
+  &--full &__clip {
+    flex: 0 1 264px;
+    min-width: 0;
+  }
+
+  &--full &__still {
+    flex: 0 1 226px;
+    min-width: 0;
+  }
+
+  // A phone has room for one: the film.
+  @include phone {
+    &__phones {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    &__still {
+      display: none;
+    }
+  }
+
+  // On its own page a phone shows the other screens in a row under the film.
+  @include phone {
+    &--full &__phones {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px 12px;
+    }
+
+    &--full &__clip {
+      flex: 0 0 224px;
+      margin: 0 calc((100% - 224px) / 2);
+    }
+
+    &--full &__still {
+      display: block;
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 14px;
+    }
+  }
+}

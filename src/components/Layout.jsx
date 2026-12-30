@@ -1,13 +1,38 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { EMAIL, GITHUB, LINKEDIN, NAME, RESUME } from '../lib/site.js';
 import { toggleTheme } from '../lib/theme.js';
 import './Layout.scss';
 
+/** Bold on its own page, and on the pages under it. */
 function NavLink({ href, path, className = '', children }) {
+  const under = href !== '/' && path.startsWith(href);
   return (
-    <a className={`tap header__link ${className}`} href={href} aria-current={href === path ? 'page' : undefined}>
+    <a className={`tap header__link ${className}`} href={href} aria-current={href === path ? 'page' : under || undefined}>
       {children}
     </a>
+  );
+}
+
+/** Other projects and what is in it. The list opens on hover and by keyboard; Escape closes it. A phone goes to the page. */
+function ProjectsMenu({ path }) {
+  const [closed, setClosed] = useState(false);
+  return (
+    <div
+      className="header__menu"
+      data-closed={closed || undefined}
+      onKeyDown={(event) => { if (event.key === 'Escape') setClosed(true); }}
+      onMouseLeave={() => setClosed(false)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setClosed(false); }}
+    >
+      <NavLink href="/projects/" path={path}>
+        <span className="header__other">Other&nbsp;</span>projects
+        <svg className="header__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+      </NavLink>
+      <ul className="header__list">
+        <li><a href="/projects/#mimi-money">Mimi Money</a></li>
+        <li><a href="/projects/#open-source">Open source</a></li>
+      </ul>
+    </div>
   );
 }
 
@@ -35,18 +60,19 @@ function ThemeSwitch() {
 }
 
 function Header({ path }) {
-  const onWork = path === '/work/';
   return (
     <header className="wrap header">
       <a className="tap header__name" href="/">{NAME}</a>
       <nav className="header__nav" aria-label="Main">
-        {/* A phone has room for one of the two: Work, or Ramblett when Work is the page you are on. */}
-        <NavLink href="/ramblett/" path={path} className={onWork ? '' : 'wide-only'}>Ramblett</NavLink>
-        <NavLink href="/work/" path={path} className={onWork ? 'wide-only' : ''}>Work</NavLink>
-        <ThemeSwitch />
-        <a className="tap header__link header__email phone-only" href={`mailto:${EMAIL}`}>Email</a>
-        <a className="cta header__cta wide-only" href={`mailto:${EMAIL}`}>Email me</a>
+        <NavLink href="/" path={path}>Home</NavLink>
+        <NavLink href="/ramblett/" path={path}>Ramblett</NavLink>
+        <NavLink href="/godaddy/" path={path}>GoDaddy</NavLink>
+        <ProjectsMenu path={path} />
       </nav>
+      <div className="header__tools">
+        <ThemeSwitch />
+        <a className="cta header__cta" href={`mailto:${EMAIL}`}>Email<span className="header__me">&nbsp;me</span></a>
+      </div>
     </header>
   );
 }
