@@ -35,7 +35,7 @@ export const routes = [
     path: '/projects/',
     Page: Projects,
     title: 'Other projects | Aimen Altaiyeb',
-    description: 'Mimi Money, a household finance app built around one number, and two open source projects for people who build with AI.'
+    description: 'Mimi Money, a household finance app built around one number, and open source tools for people who build with AI.'
   }
 ];
 

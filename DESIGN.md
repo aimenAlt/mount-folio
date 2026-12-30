@@ -78,7 +78,7 @@ Large titles are bold with tight spacing, from -0.02em to -0.03em.
 
 To add one:
 
-1. Put `<file>.avif`, `<file>.webp` and `<file>.jpg` in `public/shots/`. About 1000 px wide is enough for phones and 2240 px for wide shots, which also get `<file>-half.avif` and `<file>-half.webp` at half that size and `half: true`. The clip also needs `<file>.mp4`: H.264, no sound.
+1. Put `<file>.webp` and `<file>.jpg` in `public/shots/` (no AVIF: a real iPhone failed to show one). About 1000 px wide is enough for phones and 2240 px for wide shots, which also get `<file>-half.webp` at half that size and `half: true`. The clip also needs `<file>.mp4`: H.264, no sound.
 2. Add it to `shots` with its width, height, alt text and `light` and `dark` files, or `any` if there is only one.
 
 | Name | Design slot | Where |

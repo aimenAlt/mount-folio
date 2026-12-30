@@ -20,7 +20,7 @@ const PROJECTS = [
   {
     href: '/projects/#open-source',
     name: 'Open source',
-    text: 'Two tools for building with AI',
+    text: 'Tools for building with AI',
     icon: <Glyph><path d="m8.5 7.5-5 4.5 5 4.5M15.5 7.5l5 4.5-5 4.5M13.5 5l-3 14" /></Glyph>
   }
 ];

@@ -21,7 +21,7 @@ export default function Projects() {
 
       <section className="wrap section" aria-labelledby="open-source">
         <h2 id="open-source" className="section-title page-title-gap">Open source</h2>
-        <OpenSource />
+        <OpenSource full />
       </section>
 
       <section className="wrap section" aria-labelledby="earlier">

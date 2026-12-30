@@ -2,9 +2,9 @@
  * Every picture and clip on the site, by name. A page shows a shot only when it
  * is listed here; otherwise its slot is left out and the layout closes up.
  *
- * Files live in public/shots/ as <file>.avif, <file>.webp and <file>.jpg:
+ * Files live in public/shots/ as <file>.webp and <file>.jpg (no AVIF: a real iPhone failed to show one):
  *
- * `half: true` means there is also an <file>-half.avif and .webp at half the size,
+ * `half: true` means there is also an <file>-half.webp at half the size,
  * for phones. Use `any` in place of light and dark when there is one version. A clip's
  * files are its posters, each with an <file>.mp4 beside it.
  *

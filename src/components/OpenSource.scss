@@ -1,0 +1,80 @@
+@use '../styles/tokens' as *;
+
+.oss {
+  &__item {
+    padding: 28px 0 20px;
+    border-top: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  &__text {
+    margin-top: 8px;
+    max-width: 40em;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  &__steps {
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 8px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      counter-increment: step;
+      padding: 18px 20px 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+
+      &::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 12px;
+        border-radius: 50%;
+        background: var(--stage);
+        color: $on-stage;
+        font-size: 16px;
+        font-weight: 700;
+      }
+    }
+
+    strong,
+    span {
+      display: block;
+    }
+
+    span {
+      margin-top: 4px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--soft);
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+
+      li {
+        display: grid;
+        grid-template-columns: 30px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 14px 16px;
+
+        &::before {
+          grid-row: span 2;
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
