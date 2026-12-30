@@ -16,7 +16,7 @@ export const GODADDY = [
   {
     title: 'Release automation',
     text: 'I built the system that turns each component library release into a checked pull request on the website.',
-    result: 'Nine out of ten library releases now merge into the site within 4.9 days, down from 12.8 with my first workflow. Since May 2026, 39 automated updates have merged.'
+    result: 'Nine out of ten library releases now merge into the site within 4.9 days, down from 12.8. Since May 2026, 39 automated updates have merged.'
   },
   {
     title: 'Domain product page',
@@ -43,8 +43,8 @@ export const GODADDY_PAGE = {
     lead: 'The website is built from a shared component library. Each new version of that library has to be brought into the website, and that used to be done by hand.',
     text: "I started with a workflow that engineers could run from GitHub. Then I wrote the design doc for a system that starts on its own, and built it with GitHub Actions, Node.js, Changesets and Syncpack. Each library release now becomes a checked pull request, which is a proposed change to the website's code.",
     numbers: [
-      ['4.9 days', "or less for nine out of ten library releases to be added to the website's code. With my first workflow it was 12.8 days."],
-      ['1 day', 'for a typical release. With my first workflow it was 2.8 days.'],
+      ['4.9 days', "or less for nine out of ten library releases to be added to the website's code. Before this system, it took 12.8 days."],
+      ['1 day', 'for a typical release. Before, it took 2.8 days.'],
       ['39', "automated library updates added to the website's code since May 2026. They include work from other teams."]
     ]
   },
