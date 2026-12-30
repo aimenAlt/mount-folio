@@ -50,11 +50,10 @@ export const GODADDY_PAGE = {
   },
   components: {
     title: 'Shared components for three brands',
-    lead: 'GoDaddy, Afternic and 123 Reg share one React and TypeScript component library. I extend it so each brand keeps its own look without separate copies of the code.',
+    lead: 'I extend the React and TypeScript component library that GoDaddy, Afternic and 123 Reg share, so no brand needs its own copy of the code.',
     rows: [
+      ['React 18 to 19', "On my own, I moved our large component library and the website's rendering layer to React 19."],
       ['Right-to-left layout', "I added right-to-left support with CSS logical properties, so the same component reads correctly in Arabic and English. I'm a native Arabic speaker, and teammates ask me to review Arabic pages."],
-      ['Brand themes', 'I designed a theming approach that replaced one-off style settings, and the team rolled it out.'],
-      ['React 19', 'I helped move the library and the website from React 18 to 19.'],
       ['Merge queue', 'I rolled out a merge queue for the library: changes line up, and each one is tested before it goes in. A browser test that fails gets another try, and tests that give inconsistent results are reported.']
     ]
   },

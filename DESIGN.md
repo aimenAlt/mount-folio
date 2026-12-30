@@ -102,7 +102,7 @@ To add one:
 
 In this order: the head (title, intro, roles), Working with the marketing team, Release automation (three numbers, then ReleaseSteps), Shared components for three brands, Domain product page, Keeping the website running, How I work with a team. The work with the business side comes first because it is Aimen's main work there (December 29, 2026); on Home it is the first GoDaddy row, before Release automation and Domain product page. The words are in `src/lib/godaddy.js`.
 
-Aimen confirmed the details on December 29, 2026. "8 engineers" stays out, because it only counted who merged. 4.9 days is the leading number, on Home too. The numbers from before are never tied to his first workflow: that reads as if his own work had made it slow.
+Aimen confirmed the details on December 29, 2026. "8 engineers" stays out, because it only counted who merged. 4.9 days is the leading number, on Home too. The numbers from before are never tied to his first workflow: that reads as if his own work had made it slow. Nothing about brand themes: the UX team developed that system, not he or his team. He did the whole move to React 19 on his own, in the library and in the rendering layer, so never "helped".
 
 Ramblett is not in private beta (Aimen, December 29, 2026): anyone can use it on the web. Only the iPhone and Android apps are in beta.
 
